@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aesthetic Pro Clinic | Botox & Filler Tbilisi</title>
+  <meta name="description" content="Aesthetic Pro Clinic in Tbilisi — premium cosmetology services including Botox, Filler, HydraFacial, Morpheus 8. 5000+ satisfied clients." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      --rose: #f2a7b8;
+      --rose-deep: #e07a96;
+      --blush: #fde8ef;
+      --cream: #fff8f5;
+      --gold: #c9a96e;
+      --gold-light: #f0dcb8;
+      --text-dark: #2a1f1a;
+      --text-mid: #6b4f4a;
+      --text-soft: #a08070;
+      --white: #ffffff;
+      --shadow-rose: 0 20px 60px rgba(224,122,150,0.18);
+      --shadow-soft: 0 8px 30px rgba(42,31,26,0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+    /* ─── PARTICLES ─── */
+    #particles-canvas { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; opacity:0.4; }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index:100;
+      padding: 14px 50px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(255,248,245,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,169,110,0.15);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 24px rgba(224,122,150,0.12); }
+    .nav-logo { display:flex; align-items:center; gap:12px; text-decoration:none; flex-shrink:0; }
+    .nav-logo img { width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); }
+    .nav-logo-text { display:flex; flex-direction:column; line-height:1.1; }
+    .nav-logo-text span:first-child { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:600; color:var(--text-dark); }
+    .nav-logo-text span:last-child { font-size:0.6rem; font-weight:500; color:var(--gold); letter-spacing:0.18em; text-transform:uppercase; }
+    .nav-links { display:flex; gap:24px; list-style:none; }
+    .nav-links a { text-decoration:none; font-size:0.78rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-mid); position:relative; transition:color 0.3s; }
+    .nav-links a::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:1px; background:var(--rose-deep); transition:width 0.3s; }
+    .nav-links a:hover { color:var(--rose-deep); }
+    .nav-links a:hover::after { width:100%; }
+    .nav-right { display:flex; align-items:center; gap:12px; flex-shrink:0; }
+    /* Language Switcher */
+    .lang-switcher { display:flex; gap:3px; background:rgba(201,169,110,0.1); border:1px solid rgba(201,169,110,0.25); border-radius:50px; padding:3px; }
+    .lang-btn { padding:5px 12px; border:none; background:transparent; border-radius:50px; font-size:0.7rem; font-weight:600; letter-spacing:0.08em; cursor:pointer; color:var(--text-soft); transition:all 0.25s; }
+    .lang-btn.active { background:var(--rose-deep); color:white; box-shadow:0 2px 8px rgba(224,122,150,0.35); }
+    .lang-btn:hover:not(.active) { color:var(--rose-deep); background:rgba(224,122,150,0.1); }
+    .nav-cta { padding:9px 22px; background:linear-gradient(135deg,var(--rose-deep),var(--rose)); color:white; border-radius:50px; font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; box-shadow:0 4px 16px rgba(224,122,150,0.4); transition:transform 0.25s,box-shadow 0.25s; white-space:nowrap; }
+    .nav-cta:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(224,122,150,0.5); }
+
+    /* ─── HERO ─── */
+    #hero { position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:120px 40px 80px; z-index:1; overflow:hidden; }
+    .hero-bg-gradient { position:absolute; inset:0; background:radial-gradient(ellipse 80% 70% at 30% 40%,rgba(242,167,184,0.25) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 75% 60%,rgba(201,169,110,0.12) 0%,transparent 55%),linear-gradient(180deg,var(--cream) 0%,var(--blush) 100%); z-index:-1; }
+    .petal { position:absolute; border-radius:50% 0 50% 0; opacity:0; animation:petalFall linear infinite; }
+    @keyframes petalFall { 0%{transform:translateY(-60px) rotate(0deg);opacity:0} 10%{opacity:0.6} 90%{opacity:0.3} 100%{transform:translateY(110vh) rotate(720deg);opacity:0} }
+    .hero-content { text-align:center; max-width:760px; position:relative; z-index:2; }
+    .hero-badge { display:inline-flex; align-items:center; gap:8px; padding:7px 20px; background:rgba(201,169,110,0.12); border:1px solid rgba(201,169,110,0.3); border-radius:50px; font-size:0.72rem; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:28px; animation:fadeSlideDown 1s ease both; }
+    .hero-badge::before { content:'✦'; }
+    .hero-logo-wrap { display:flex; justify-content:center; margin-bottom:28px; animation:fadeSlideDown 1s 0.15s ease both; }
+    .hero-logo-wrap img { width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid var(--gold); box-shadow:0 0 0 10px rgba(201,169,110,0.1),0 20px 50px rgba(224,122,150,0.25); animation:pulse-glow 3s ease-in-out infinite; }
+    @keyframes pulse-glow { 0%,100%{box-shadow:0 0 0 10px rgba(201,169,110,0.1),0 20px 50px rgba(224,122,150,0.25)} 50%{box-shadow:0 0 0 18px rgba(201,169,110,0.08),0 20px 60px rgba(224,122,150,0.4)} }
+    .hero-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2.8rem,7vw,5rem); font-weight:300; line-height:1.1; color:var(--text-dark); margin-bottom:12px; animation:fadeSlideDown 1s 0.25s ease both; }
+    .hero-title em { font-style:italic; color:var(--rose-deep); }
+    .hero-subtitle { font-size:0.92rem; color:var(--text-soft); letter-spacing:0.08em; margin-bottom:36px; animation:fadeSlideDown 1s 0.35s ease both; }
+    .hero-tags { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:40px; animation:fadeSlideDown 1s 0.45s ease both; }
+    .hero-tag { padding:8px 20px; background:rgba(255,255,255,0.75); border:1px solid rgba(242,167,184,0.4); border-radius:50px; font-size:0.76rem; font-weight:500; color:var(--text-mid); backdrop-filter:blur(8px); transition:all 0.3s; cursor:default; }
+    .hero-tag:hover { background:var(--rose); color:white; border-color:var(--rose); transform:translateY(-3px); }
+    .hero-actions { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; animation:fadeSlideDown 1s 0.55s ease both; }
+    .btn-primary { display:inline-flex; align-items:center; gap:8px; padding:14px 32px; background:linear-gradient(135deg,var(--rose-deep),#d4608a); color:white; border-radius:50px; font-size:0.84rem; font-weight:600; letter-spacing:0.07em; text-decoration:none; box-shadow:0 8px 30px rgba(224,122,150,0.45); transition:transform 0.25s,box-shadow 0.25s; }
+    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 14px 40px rgba(224,122,150,0.55); }
+    .btn-outline { display:inline-flex; align-items:center; gap:8px; padding:14px 32px; background:transparent; border:1.5px solid var(--gold); color:var(--gold); border-radius:50px; font-size:0.84rem; font-weight:600; letter-spacing:0.07em; text-decoration:none; transition:all 0.25s; }
+    .btn-outline:hover { background:var(--gold); color:white; transform:translateY(-3px); box-shadow:0 10px 28px rgba(201,169,110,0.4); }
+    .scroll-indicator { position:absolute; bottom:36px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:6px; animation:fadeSlideDown 1.5s 1s ease both; }
+    .scroll-indicator span { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-soft); }
+    .scroll-mouse { width:22px; height:34px; border:2px solid rgba(224,122,150,0.4); border-radius:11px; display:flex; justify-content:center; padding-top:5px; }
+    .scroll-dot { width:4px; height:7px; background:var(--rose-deep); border-radius:2px; animation:scrollDot 1.8s ease-in-out infinite; }
+    @keyframes scrollDot { 0%,100%{transform:translateY(0);opacity:1} 50%{transform:translateY(7px);opacity:0.4} }
+    @keyframes fadeSlideDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ─── SECTION BASE ─── */
+    section { position:relative; z-index:1; }
+    .section-header { text-align:center; margin-bottom:60px; }
+    .section-eyebrow { display:inline-block; font-size:0.68rem; font-weight:600; letter-spacing:0.25em; text-transform:uppercase; color:var(--rose-deep); margin-bottom:12px; }
+    .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(1.9rem,4vw,3rem); font-weight:300; color:var(--text-dark); line-height:1.2; }
+    .section-title em { font-style:italic; color:var(--rose-deep); }
+    .section-divider { width:56px; height:3px; background:linear-gradient(90deg,var(--rose),var(--gold)); border-radius:2px; margin:16px auto 0; }
+    .container { max-width:1200px; margin:0 auto; padding:0 40px; }
+
+    /* ─── STATS ─── */
+    #stats { padding:65px 0; background:linear-gradient(135deg,var(--rose-deep) 0%,#c4607e 100%); overflow:hidden; }
+    .stats-grid { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; }
+    .stat-item { text-align:center; padding:28px 55px; border-right:1px solid rgba(255,255,255,0.2); }
+    .stat-item:last-child { border-right:none; }
+    .stat-number { font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:300; color:white; line-height:1; display:block; }
+    .stat-label { font-size:0.72rem; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.75); margin-top:6px; display:block; }
+
+    /* ─── SERVICES ─── */
+    #services { padding:100px 0; background:var(--cream); }
+    .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+    .service-card { position:relative; background:white; border-radius:22px; padding:44px 32px; border:1px solid rgba(242,167,184,0.15); box-shadow:var(--shadow-soft); overflow:hidden; transition:transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94),box-shadow 0.4s; opacity:0; transform:translateY(40px); }
+    .service-card.visible { opacity:1; transform:translateY(0); transition:opacity 0.7s,transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94),box-shadow 0.4s; }
+    .service-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-rose); }
+    .service-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--rose),var(--gold)); transform:scaleX(0); transform-origin:left; transition:transform 0.4s; }
+    .service-card:hover::before { transform:scaleX(1); }
+    .service-icon { width:68px; height:68px; border-radius:18px; background:linear-gradient(135deg,var(--blush),rgba(242,167,184,0.3)); display:flex; align-items:center; justify-content:center; font-size:1.9rem; margin-bottom:24px; transition:transform 0.3s; }
+    .service-card:hover .service-icon { transform:scale(1.08) rotate(-3deg); }
+    .service-name { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:400; color:var(--text-dark); margin-bottom:12px; }
+    .service-desc { font-size:0.86rem; line-height:1.75; color:var(--text-soft); }
+    .service-tag { display:inline-block; margin-top:20px; padding:5px 14px; background:var(--blush); border-radius:50px; font-size:0.7rem; font-weight:600; color:var(--rose-deep); letter-spacing:0.1em; text-transform:uppercase; }
+
+    /* ─── PRICES SECTION ─── */
+    #prices { padding:100px 0; background:linear-gradient(180deg,var(--blush) 0%,var(--cream) 100%); }
+
+    /* Category Tabs */
+    .price-tabs-wrap { position:sticky; top:76px; z-index:50; background:rgba(253,232,239,0.92); backdrop-filter:blur(12px); margin-bottom:50px; border-bottom:1px solid rgba(224,122,150,0.15); }
+    .price-tabs { display:flex; gap:0; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; padding:0 40px; max-width:1200px; margin:0 auto; }
+    .price-tabs::-webkit-scrollbar { display:none; }
+    .price-tab { padding:16px 22px; border:none; background:transparent; font-size:0.76rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-soft); cursor:pointer; white-space:nowrap; position:relative; transition:color 0.3s; flex-shrink:0; }
+    .price-tab::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2.5px; background:linear-gradient(90deg,var(--rose-deep),var(--gold)); border-radius:2px 2px 0 0; transform:scaleX(0); transition:transform 0.3s; }
+    .price-tab.active { color:var(--rose-deep); }
+    .price-tab.active::after { transform:scaleX(1); }
+    .price-tab:hover { color:var(--rose-deep); }
+
+    /* Price Panels */
+    .price-panel { display:none; animation:fadeUp 0.4s ease; }
+    .price-panel.active { display:block; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+    .price-panel-header { margin-bottom:32px; padding:32px 36px; background:white; border-radius:20px; border:1px solid rgba(242,167,184,0.15); box-shadow:var(--shadow-soft); }
+    .price-panel-title { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:400; color:var(--text-dark); margin-bottom:8px; }
+    .price-panel-desc { font-size:0.86rem; line-height:1.7; color:var(--text-soft); }
+
+    .price-category { margin-bottom:28px; }
+    .price-cat-label { font-size:0.68rem; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:var(--rose-deep); padding:10px 0; border-bottom:1px solid rgba(242,167,184,0.3); margin-bottom:10px; }
+
+    .price-item { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; padding:14px 20px; border-radius:12px; background:white; margin-bottom:8px; border:1px solid rgba(242,167,184,0.1); transition:all 0.25s; }
+    .price-item:hover { background:rgba(253,232,239,0.6); border-color:rgba(224,122,150,0.25); transform:translateX(4px); }
+    .price-item-info { flex:1; }
+    .price-item-name { font-size:0.9rem; font-weight:600; color:var(--text-dark); margin-bottom:3px; line-height:1.4; }
+    .price-item-desc { font-size:0.78rem; color:var(--text-soft); line-height:1.6; }
+    .price-item-price { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:600; color:var(--rose-deep); white-space:nowrap; flex-shrink:0; padding-top:2px; }
+
+    .price-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .price-package { background:linear-gradient(135deg,rgba(224,122,150,0.08),rgba(201,169,110,0.05)); border:1.5px solid rgba(224,122,150,0.2); border-radius:16px; padding:24px 26px; }
+    .price-package-tag { font-size:0.65rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+    .price-package-name { font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-weight:400; color:var(--text-dark); margin-bottom:4px; }
+    .price-package-price { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:400; color:var(--rose-deep); }
+    .price-note { font-size:0.75rem; color:var(--text-soft); display:flex; align-items:center; gap:6px; margin-top:6px; }
+    .price-note::before { content:'⏱'; font-size:0.8em; }
+
+    /* ─── WHY US ─── */
+    #why { padding:100px 0; background:var(--cream); }
+    .why-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+    .why-card { background:white; border-radius:20px; padding:34px 26px; text-align:center; border:1px solid rgba(242,167,184,0.12); box-shadow:var(--shadow-soft); opacity:0; transform:translateY(30px); transition:transform 0.3s,box-shadow 0.3s; }
+    .why-card.visible { opacity:1; transform:translateY(0); transition:opacity 0.7s,transform 0.7s,box-shadow 0.3s; }
+    .why-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-rose); }
+    .why-icon { font-size:2.3rem; margin-bottom:16px; display:block; }
+    .why-label { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:600; color:var(--text-dark); margin-bottom:8px; }
+    .why-text { font-size:0.82rem; line-height:1.7; color:var(--text-soft); }
+
+    /* ─── CONTACT ─── */
+    #contact { padding:100px 0; background:linear-gradient(180deg,var(--blush) 0%,var(--cream) 100%); }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:start; }
+    .contact-block { background:white; border-radius:22px; padding:44px 38px; box-shadow:var(--shadow-soft); border:1px solid rgba(242,167,184,0.12); opacity:0; transform:translateX(-28px); }
+    .contact-block.right { transform:translateX(28px); }
+    .contact-block.visible { opacity:1; transform:translateX(0); transition:opacity 0.8s,transform 0.8s; }
+    .contact-block-title { font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-weight:400; color:var(--text-dark); margin-bottom:26px; display:flex; align-items:center; gap:10px; }
+    .hours-list { list-style:none; display:flex; flex-direction:column; gap:8px; }
+    .hours-list li { display:flex; justify-content:space-between; align-items:center; padding:11px 16px; border-radius:10px; background:var(--blush); font-size:0.84rem; }
+    .hours-list li .day { color:var(--text-mid); font-weight:500; }
+    .hours-list li .time { color:var(--rose-deep); font-weight:600; letter-spacing:0.05em; }
+    .contact-items { display:flex; flex-direction:column; gap:14px; }
+    .contact-item { display:flex; align-items:center; gap:14px; padding:14px 18px; border-radius:13px; background:var(--blush); text-decoration:none; color:var(--text-dark); transition:all 0.3s; }
+    .contact-item:hover { transform:translateX(6px); background:linear-gradient(135deg,rgba(242,167,184,0.3),rgba(201,169,110,0.15)); }
+    .contact-icon { width:42px; height:42px; border-radius:11px; background:linear-gradient(135deg,var(--rose-deep),var(--rose)); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+    .contact-info-label { font-size:0.65rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-soft); }
+    .contact-info-value { font-size:0.9rem; font-weight:500; color:var(--text-dark); }
+
+    /* ─── MAP ─── */
+    #map-section { padding:0 0 100px; }
+    .map-wrap { border-radius:26px; overflow:hidden; box-shadow:var(--shadow-rose); border:2px solid rgba(242,167,184,0.2); height:360px; }
+    .map-wrap iframe { width:100%; height:100%; border:none; display:block; }
+
+    /* ─── 3D ─── */
+    #scene-3d { padding:70px 0 0; background:linear-gradient(180deg,var(--cream) 0%,#1a0f14 100%); position:relative; overflow:hidden; }
+    #three-canvas { display:block; width:100%; height:480px; }
+    .scene-overlay-text { position:absolute; bottom:0; left:0; right:0; text-align:center; padding:36px 20px; background:linear-gradient(transparent,rgba(26,15,20,0.9)); z-index:5; }
+    .scene-overlay-text p { font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-style:italic; color:rgba(255,255,255,0.7); letter-spacing:0.1em; }
+
+    /* ─── FOOTER ─── */
+    footer { background:#1a0f14; padding:55px 0 28px; position:relative; z-index:1; }
+    .footer-inner { display:grid; grid-template-columns:2fr 1fr 1fr; gap:55px; margin-bottom:44px; }
+    .footer-brand { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+    .footer-brand img { width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); }
+    .footer-brand-name { font-family:'Cormorant Garamond',serif; font-size:1.15rem; color:white; }
+    .footer-tagline { font-size:0.83rem; line-height:1.7; color:rgba(255,255,255,0.4); max-width:280px; }
+    .footer-socials { display:flex; gap:10px; margin-top:20px; }
+    .social-btn { width:40px; height:40px; border-radius:11px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; font-size:1rem; text-decoration:none; transition:all 0.3s; }
+    .social-btn:hover { background:var(--rose-deep); border-color:var(--rose-deep); transform:translateY(-3px); }
+    .footer-col-title { font-family:'Cormorant Garamond',serif; font-size:1rem; color:white; margin-bottom:18px; }
+    .footer-links { list-style:none; display:flex; flex-direction:column; gap:9px; }
+    .footer-links a { font-size:0.81rem; color:rgba(255,255,255,0.4); text-decoration:none; transition:color 0.3s; }
+    .footer-links a:hover { color:var(--rose); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,0.08); padding-top:26px; display:flex; justify-content:space-between; align-items:center; }
+    .footer-copy { font-size:0.76rem; color:rgba(255,255,255,0.28); }
+    .footer-credit { font-size:0.76rem; color:rgba(255,255,255,0.28); }
+    .footer-credit span { color:var(--rose); }
+
+    /* ─── FLOATING ─── */
+    .floating-circle { position:absolute; border-radius:50%; pointer-events:none; z-index:0; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width:1024px) {
+      nav { padding:14px 24px; }
+      .nav-links { gap:16px; }
+      .services-grid { grid-template-columns:1fr 1fr; }
+      .why-grid { grid-template-columns:1fr 1fr; }
+      .footer-inner { grid-template-columns:1fr 1fr; gap:36px; }
+      .price-grid-2 { grid-template-columns:1fr; }
+    }
+    @media (max-width:768px) {
+      nav { padding:12px 16px; }
+      .nav-links { display:none; }
+      .container { padding:0 16px; }
+      .services-grid,.contact-grid { grid-template-columns:1fr; }
+      .why-grid { grid-template-columns:1fr 1fr; gap:14px; }
+      .footer-inner { grid-template-columns:1fr; gap:32px; }
+      .footer-bottom { flex-direction:column; gap:8px; text-align:center; }
+      .stat-item { padding:22px 28px; border-right:none; border-bottom:1px solid rgba(255,255,255,0.2); }
+      .stat-item:last-child { border-bottom:none; }
+      .price-tabs { padding:0 16px; }
+      .price-tabs-wrap { top:70px; }
+      .price-item { flex-direction:row; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <img src="images/logo1.jpg" alt="Aesthetic Pro Clinic" />
+    <div class="nav-logo-text">
+      <span>Aesthetic Pro</span>
+      <span>Clinic</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#services" data-i18n="nav_services">სერვისები</a></li>
+    <li><a href="#prices" data-i18n="nav_prices">ფასები</a></li>
+    <li><a href="#why" data-i18n="nav_about">ჩვენ შესახებ</a></li>
+    <li><a href="#contact" data-i18n="nav_contact">კონტაქტი</a></li>
+    <li><a href="#map-section" data-i18n="nav_location">ლოკაცია</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('ge')" id="btn-ge">GE</button>
+      <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+      <button class="lang-btn" onclick="setLang('ru')" id="btn-ru">RU</button>
+    </div>
+    <a href="tel:+995555335303" class="nav-cta" data-i18n="nav_call">📞 დარეკეთ</a>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-bg-gradient"></div>
+  <div class="floating-circle" style="width:380px;height:380px;background:radial-gradient(circle,rgba(242,167,184,0.18),transparent 70%);top:-90px;right:-90px;animation:float 7s ease-in-out infinite;"></div>
+  <div class="floating-circle" style="width:280px;height:280px;background:radial-gradient(circle,rgba(201,169,110,0.12),transparent 70%);bottom:0;left:-70px;animation:float 9s ease-in-out infinite 2s;"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge" data-i18n="hero_badge">Premium Cosmetology Clinic · Tbilisi</div>
+    <div class="hero-logo-wrap">
+      <img src="images/logo1.jpg" alt="Aesthetic Pro Clinic" />
+    </div>
+    <h1 class="hero-title">Aesthetic <em>Pro</em><br>Clinic</h1>
+    <p class="hero-subtitle" data-i18n="hero_subtitle">5,000+ დაკმაყოფილებული კლიენტი · თბილისი</p>
+    <div class="hero-tags">
+      <span class="hero-tag">💉 Botox</span>
+      <span class="hero-tag">✨ Filler</span>
+      <span class="hero-tag">🌸 HydraFacial</span>
+      <span class="hero-tag">⚡ Morpheus 8</span>
+      <span class="hero-tag">💡 Lumecca IPL</span>
+    </div>
+    <div class="hero-actions">
+      <a href="tel:+995555335303" class="btn-primary">📞 +995 555 335 303</a>
+      <a href="#prices" class="btn-outline" data-i18n="hero_btn_prices">ფასები →</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ══════════ STATS ══════════ -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-number" data-target="5000">0</span>
+        <span class="stat-label" data-i18n="stat_clients">+ დაკმაყოფილებული კლიენტი</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">7</span>
+        <span class="stat-label" data-i18n="stat_days">დღე გახსნილი</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">10H</span>
+        <span class="stat-label" data-i18n="stat_hours">სამუშაო საათები</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">5+</span>
+        <span class="stat-label" data-i18n="stat_services">პრემიუმ სერვისი</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow" data-i18n="services_eyebrow">ჩვენი სერვისები</span>
+      <h2 class="section-title" data-i18n="services_title">პრემიუმ <em>კოსმეტოლოგია</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" data-delay="0">
+        <div class="service-icon">🌸</div>
+        <div class="service-name" data-i18n="svc1_name">ესთეტ. კოსმეტოლოგია</div>
+        <p class="service-desc" data-i18n="svc1_desc">HydraFacial Syndeo — დაპატენტებული ამერიკული არაინვაზიური პროცედურა კანის ღრმა წმენდის, დატენიანებისა და ბრწყინვალებისთვის.</p>
+        <span class="service-tag" data-i18n="svc1_tag">HydraFacial</span>
+      </div>
+      <div class="service-card" data-delay="150">
+        <div class="service-icon">⚡</div>
+        <div class="service-name" data-i18n="svc2_name">აპარ. კოსმეტოლოგია</div>
+        <p class="service-desc" data-i18n="svc2_desc">Morpheus 8 & Lumecca IPL — ინოვაციური, არაქირურგიული პროცედურები. RF ლიფტინგი, ფოტოგაახალგაზრდავება და პიგმენტაციის მკურნალობა.</p>
+        <span class="service-tag" data-i18n="svc2_tag">Morpheus 8 · IPL</span>
+      </div>
+      <div class="service-card" data-delay="300">
+        <div class="service-icon">💉</div>
+        <div class="service-name" data-i18n="svc3_name">Botox & Filler</div>
+        <p class="service-desc" data-i18n="svc3_desc">ბოტოქსი — კუნთების მოდუნება, ნაოჭების გაქრობა. ფილერი — ჰიალურონის მჟავით კონტურის გაუმჯობესება ბუნებრივი შედეგით.</p>
+        <span class="service-tag" data-i18n="svc3_tag">ანტი-ეიჯინგი</span>
+      </div>
+      <div class="service-card" data-delay="0">
+        <div class="service-icon">🧖</div>
+        <div class="service-name" data-i18n="svc4_name">სახის სპა</div>
+        <p class="service-desc" data-i18n="svc4_desc">სახის სპა პროგრამები Harmony Castle და Jeuderm ბრენდებით. გასუფთავება, დეტოქსი, ლიფტინგი და ღრმა დატენიანება.</p>
+        <span class="service-tag" data-i18n="svc4_tag">Spa Program</span>
+      </div>
+      <div class="service-card" data-delay="150">
+        <div class="service-icon">✨</div>
+        <div class="service-name" data-i18n="svc5_name">პილინგი</div>
+        <p class="service-desc" data-i18n="svc5_desc">პროფესიონალური ქიმიური პილინგები — TMC 3, Oenanthe, Lighten, Mandelico 50% და სხვა. იტალიური და კორეული ბრენდები.</p>
+        <span class="service-tag" data-i18n="svc5_tag">Chemical Peel</span>
+      </div>
+      <div class="service-card" data-delay="300">
+        <div class="service-icon">💊</div>
+        <div class="service-name" data-i18n="svc6_name">კოსმეტოლ. + სელექცია</div>
+        <p class="service-desc" data-i18n="svc6_desc">ინდივიდუალური კანის ანალიზი და თქვენთვის მორგებული სამკურნალო პროგრამის შედგენა. პროფესიონალი სპეციალისტები.</p>
+        <span class="service-tag" data-i18n="svc6_tag">კოს. კოს.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PRICES ══════════ -->
+<section id="prices">
+  <!-- Sticky Tab Navigation -->
+  <div class="price-tabs-wrap">
+    <div class="price-tabs" id="priceTabs">
+      <button class="price-tab active" onclick="showTab('hydra')" data-i18n="tab_hydra">💧 HydraFacial</button>
+      <button class="price-tab" onclick="showTab('morpheus')" data-i18n="tab_morpheus">⚡ Morpheus 8</button>
+      <button class="price-tab" onclick="showTab('lumecca')" data-i18n="tab_lumecca">💡 Lumecca IPL</button>
+      <button class="price-tab" onclick="showTab('spa')" data-i18n="tab_spa">🧖 Spa Programs</button>
+      <button class="price-tab" onclick="showTab('peeling')" data-i18n="tab_peeling">✨ Peeling</button>
+      <button class="price-tab" onclick="showTab('botox')" data-i18n="tab_botox">💉 Botox & Filler</button>
+      <button class="price-tab" onclick="showTab('bodyfx')" data-i18n="tab_bodyfx">🔥 Body FX</button>
+      <button class="price-tab" onclick="showTab('biorev')" data-i18n="tab_biorev">💎 ბიორევიტ.</button>
+      <button class="price-tab" onclick="showTab('mezo')" data-i18n="tab_mezo">💫 მეზოთ.</button>
+      <button class="price-tab" onclick="showTab('hair')" data-i18n="tab_hair">🌿 თმის თ.</button>
+      <button class="price-tab" onclick="showTab('spamassage')" data-i18n="tab_spamassage">💪 SPA მასაჟი</button>
+      <button class="price-tab" onclick="showTab('sparitual')" data-i18n="tab_sparitual">🧘 SPA რიტუალი</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow" data-i18n="prices_eyebrow">სერვისების ფასები</span>
+      <h2 class="section-title" data-i18n="prices_title">ჩვენი <em>ფასები</em></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <!-- ── HydraFacial ── -->
+    <div id="tab-hydra" class="price-panel active">
+      <div class="price-panel-header">
+        <div class="price-panel-title">HydraFacial Syndeo</div>
+        <p class="price-panel-desc" data-i18n="hydra_desc">დაპატენტებული ამერიკული არაინვაზიური აპარატული პროცედურა კანის ღრმა წმენდის, დატენიანებისა და ბრწყინვალებისთვის.</p>
+      </div>
+
+      <div class="price-category">
+        <div class="price-cat-label" data-i18n="hydra_cat1">ძირითადი პროცედურა</div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">HYDRAFACIAL SYNDEO</div>
+            <div class="price-item-desc" data-i18n="hydra_main_desc">დაპატენტებული ამერიკული არაინვაზიური პრემიუმ პროცედურა</div>
+          </div>
+          <div class="price-item-price">220₾</div>
+        </div>
+      </div>
+
+      <div class="price-category">
+        <div class="price-cat-label" data-i18n="hydra_cat2">HydraFacial + Boosters</div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">JLO Boosters by Hydrafacial</div>
+            <div class="price-item-desc" data-i18n="hydra_jlo">ფოტოშოპის ეფეექტი</div>
+          </div>
+          <div class="price-item-price">400₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">Babor Collagen Booster by Hydrafacial</div>
+            <div class="price-item-desc" data-i18n="hydra_babor">ღრმა დატენიანება</div>
+          </div>
+          <div class="price-item-price">380₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">Vita C Booster by Hydrafacial</div>
+            <div class="price-item-desc" data-i18n="hydra_vitac">კანის გაილავება და ბრწყინვალება</div>
+          </div>
+          <div class="price-item-price">240₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">Glysal PREP Booster by Hydrafacial</div>
+            <div class="price-item-desc" data-i18n="hydra_glysal">ანთების საწინააღმდეგო მოქმედება და პილინგი</div>
+          </div>
+          <div class="price-item-price">240₾</div>
+        </div>
+      </div>
+
+      <div class="price-category">
+        <div class="price-cat-label" data-i18n="hydra_cat3">სეომ ბუსტერები (დამატება)</div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">EYE SERUM BOOSTER</div>
+            <div class="price-item-desc" data-i18n="hydra_eye">Anti-age და ლიმფური დრენაჟის ეფექტი</div>
+          </div>
+          <div class="price-item-price">+40₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">LIP SERUM BOOSTER</div>
+            <div class="price-item-desc" data-i18n="hydra_lip">ღრმა დატენიანება და ექსფოლიაცია</div>
+          </div>
+          <div class="price-item-price">+40₾</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Morpheus 8 ── -->
+    <div id="tab-morpheus" class="price-panel">
+      <div class="price-panel-header">
+        <div class="price-panel-title">MORPHEUS 8 INMODE 🇺🇸</div>
+        <p class="price-panel-desc" data-i18n="morpheus_desc">ინოვაციური არაქირURGIული პროცედურა, რომელსაც ფრაქციული მიკრონემსიანი RF ლიფტინგი ენოდება.</p>
+      </div>
+
+      <div class="price-grid-2">
+        <div>
+          <div class="price-category">
+            <div class="price-cat-label" data-i18n="morpheus_face">სახე</div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="m_full">მთლიანი სახე + კისერი + დეკოლტე</div>
+              </div>
+              <div class="price-item-price">1490₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="m_upper">ზედა მესამედი</div>
+              </div>
+              <div class="price-item-price">690₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="m_mid">შუა მესამედი</div>
+              </div>
+              <div class="price-item-price">690₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="m_lower">ქვედა მესამედი</div>
+              </div>
+              <div class="price-item-price">790₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="m_all3">ქვედა + შუა + ზედა მესამედი</div>
+              </div>
+              <div class="price-item-price">1050₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="m_decolte">დეკოლტე</div>
+              </div>
+              <div class="price-item-price">690₾</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="price-category">
+            <div class="price-cat-label" data-i18n="morpheus_body">სხეული</div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="m_wrist">ხელის მაჯა</div>
+              </div>
+              <div class="price-item-price">690₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="m_arms">ხელები</div>
+              </div>
+              <div class="price-item-price">1200₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="m_abdomen">მუცელი</div>
+              </div>
+              <div class="price-item-price">1200₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="m_abdomen_sides">მუცელი + გვერდები</div>
+              </div>
+              <div class="price-item-price">1600₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="m_knees">მუხლები</div>
+              </div>
+              <div class="price-item-price">690₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="m_hips">ბარდაყების შიდა და გარე ნაწილი</div>
+              </div>
+              <div class="price-item-price">1600₾</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="price-category" style="margin-top:20px;">
+        <div class="price-cat-label" data-i18n="morpheus_package">ყოვლისმომცველი პაკეტი</div>
+        <div class="price-package">
+          <div class="price-package-tag" data-i18n="package_label">BEST VALUE PACKAGE</div>
+          <div class="price-package-name" data-i18n="m_pkg_name">Morpheus 8 — სრული გაახალგაზრდავების პაკეტი</div>
+          <div style="font-size:0.82rem;color:var(--text-soft);margin:4px 0 10px;" data-i18n="m_pkg_incl">სახე: მთლიანი სახე + კისერი + დეკოლტე</div>
+          <div class="price-package-price">1490₾</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Lumecca IPL ── -->
+    <div id="tab-lumecca" class="price-panel">
+      <div class="price-panel-header">
+        <div class="price-panel-title">LUMECCA IPL INMODE</div>
+        <p class="price-panel-desc" data-i18n="lumecca_desc">ინოვაციური IPL პულსური სინათლის ტექნოლოგია კანის ფოტოგაახალგაზრდავებისთვის, პიგმენტაციისა და სისხლძარღვოვანი პათოლოგიების სამკურნალოდ. აშშ · ისრაელი.</p>
+      </div>
+
+      <div class="price-grid-2">
+        <div>
+          <div class="price-category">
+            <div class="price-cat-label" data-i18n="lumecca_photo">სახის ფოტოგაახალგაზრდავება</div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="l_full">მთელი სახე + კისერი + დეკოლტე</div>
+              </div>
+              <div class="price-item-price">800₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="l_face">სახე</div>
+              </div>
+              <div class="price-item-price">400₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="l_neck">კისერი</div>
+              </div>
+              <div class="price-item-price">250₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="l_decolte">დეკოლტე</div>
+              </div>
+              <div class="price-item-price">350₾</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="price-category">
+            <div class="price-cat-label" data-i18n="lumecca_vascular">სისხლძარღვთა პათოლოგიების მკურნალობა</div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="l_face">სახე</div>
+              </div>
+              <div class="price-item-price">390₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="l_pigment_treat">პიგმენტაციის მკურნალობა</div>
+              </div>
+              <div class="price-item-price">390₾</div>
+            </div>
+          </div>
+
+          <div class="price-category">
+            <div class="price-cat-label" data-i18n="lumecca_body">სხეული (პიგმენტები)</div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="l_wrists">ხელების მაჯები</div>
+              </div>
+              <div class="price-item-price">350₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="l_arms">ხელები</div>
+              </div>
+              <div class="price-item-price">400₾</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Spa Programs ── -->
+    <div id="tab-spa" class="price-panel">
+      <div class="price-panel-header">
+        <div class="price-panel-title" data-i18n="spa_title">სახის სპა პროგრამები</div>
+        <p class="price-panel-desc" data-i18n="spa_desc">პრემიუმ სახის სპა პროგრამები Harmony Castle (იტალია) და Jeuderm (სამხრეთ კორეა) ბრენდებით.</p>
+      </div>
+
+      <div class="price-category">
+        <div class="price-cat-label">HARMONY CASTLE · Italy</div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">SPA DE LUXE by HARMONY CASTLE</div>
+            <div class="price-item-desc" data-i18n="spa_deluxe">კანის ნაბიჯ-განახლება, BIOR 5 PEELING-ის გამოყენებით გასუფთავება, ბრწყინვალება და ლიფტინგ ეფექტი · ჩვეულება: ვალელი, სრქსელი კანი, ეფეტული დეფი</div>
+            <div class="price-note" data-i18n="duration_90">1 საათი 30 წუთი</div>
+          </div>
+          <div class="price-item-price">180₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">LIGHTEN TOUCH by HARMONY CASTLE</div>
+            <div class="price-item-desc" data-i18n="spa_lighten">გასუფთავება და დეპიგმენტაციის პროგრამა მბინარე კანისთვის · ფოტოდაზიანება, ქრომატობის ნინები, ბუნებრივი პიგმენტება</div>
+            <div class="price-note" data-i18n="duration_90">1 საათი 30 წუთი</div>
+          </div>
+          <div class="price-item-price">190₾</div>
+        </div>
+      </div>
+
+      <div class="price-category">
+        <div class="price-cat-label">JEUDERM · South Korea</div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">GLOW RITUAL by JEUDERM</div>
+            <div class="price-item-desc" data-i18n="spa_glow">ექსფოლიაცია, დატენიანება და დეტოქსიკაცია · 3-საფეხურიანი პილინგი + MICROTOUCH · ბრწყინვარება, გამოწმენდილი კანი</div>
+            <div class="price-note" data-i18n="duration_90">1 საათი 30 წუთი</div>
+          </div>
+          <div class="price-item-price">190₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">REFORM AGE by JEUDERM</div>
+            <div class="price-item-desc" data-i18n="spa_reform">კანის ღრმა აღდგენა და გაახალგაზრდავება · MICROTOUCH ტექნოლოგია</div>
+            <div class="price-note" data-i18n="duration_90">1 საათი 30 წუთი</div>
+          </div>
+          <div class="price-item-price">170₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">OXYGEN GLOW RITUAL by JEUDERM</div>
+            <div class="price-item-desc" data-i18n="spa_oxygen">ჟანგბადის გამდიდრებული ღრმა დატენიანება და განახლება</div>
+            <div class="price-note" data-i18n="duration_90">1 საათი 30 წუთი</div>
+          </div>
+          <div class="price-item-price">170₾</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Peeling ── -->
+    <div id="tab-peeling" class="price-panel">
+      <div class="price-panel-header">
+        <div class="price-panel-title" data-i18n="peeling_title">პილინგი</div>
+        <p class="price-panel-desc" data-i18n="peeling_desc">პროფესიონალური ქიმიური პილინგები · HARMONY CASTLE, AESTHETICAL (იტალია), JEUDERM (სამხრეთ კორეა)</p>
+      </div>
+
+      <div class="price-category">
+        <div class="price-cat-label">HARMONY CASTLE & AESTHETICAL · Italy</div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">TMC 3</div>
+            <div class="price-item-desc" data-i18n="peel_tmc3">ყველა სეზონის ბიოლუმინანტი პილინგი, ფოტოშოპის ეფეექტი · იტალია</div>
+          </div>
+          <div class="price-item-price">180₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">OENANTHE</div>
+            <div class="price-item-desc" data-i18n="peel_oenanthe">ყველა სეზონისთვის, განბ. გამდიდრებული პილინგი, ბრწყინვალება · იტალია</div>
+          </div>
+          <div class="price-item-price">180₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">LIGHTEN</div>
+            <div class="price-item-desc" data-i18n="peel_lighten">დეპიგმენტაციისა და გასუფთავების პროგრამა · იტალია</div>
+          </div>
+          <div class="price-item-price">200₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">BIOT 2</div>
+            <div class="price-item-desc" data-i18n="peel_biot2">ყველა სეზონის პილინგი, ლიფტინგ-ეფეექტი · იტალია</div>
+          </div>
+          <div class="price-item-price">180₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">MANDELICO 50%</div>
+            <div class="price-item-desc" data-i18n="peel_mandelico">იდეალური გამოწმენდვა, პრობლემური კანისთვის · იტალია</div>
+          </div>
+          <div class="price-item-price">150₾</div>
+        </div>
+      </div>
+
+      <div class="price-category">
+        <div class="price-cat-label">JEUDERM · South Korea</div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">NOVA COMPLEX</div>
+            <div class="price-item-desc" data-i18n="peel_nova">AHA, BHA, PHA პილინგი _ სისხლძ. სისტ. · სამხრეთ კორეა</div>
+          </div>
+          <div class="price-item-price">150₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">LET PEEL</div>
+            <div class="price-item-desc" data-i18n="peel_letpeel">პროფ. ანტი-ეიჯ პრ. · ღრმა სახის პილინგი · სასარგებლო კანდიდ. · იტალია</div>
+          </div>
+          <div class="price-item-price">150₾</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Botox & Filler ── -->
+    <div id="tab-botox" class="price-panel">
+      <div class="price-panel-header">
+        <div class="price-panel-title" data-i18n="botox_title">Botox & Filler</div>
+        <p class="price-panel-desc" data-i18n="botox_desc">ბოტოქსი და ჰიალურონის ფილერი — ანტი-ეიჯ პროცედურები, რომლებიც ბუნებრივ, განახლებულ სახეს ანიჭებს. კონსულტაცია სავალდებულო. ფასი ინდივიდუალურია.</p>
+      </div>
+      <div class="price-grid-2">
+        <div class="price-package">
+          <div class="price-package-tag">BOTOX</div>
+          <div class="price-package-name" data-i18n="botox_name">ბოტოქსი</div>
+          <div style="font-size:0.82rem;color:var(--text-soft);margin:6px 0 12px;line-height:1.6;" data-i18n="botox_pkg_desc">სახის კუნთების დროებითი მოდუნება, ნაოჭების გამარტივება. ეფეექტი 4–6 თვე.</div>
+          <div class="price-package-price" data-i18n="price_consult">კონსულტაცია — უფასო</div>
+        </div>
+        <div class="price-package">
+          <div class="price-package-tag">FILLER</div>
+          <div class="price-package-name" data-i18n="filler_name">ჰიალურონის ფილერი</div>
+          <div style="font-size:0.82rem;color:var(--text-soft);margin:6px 0 12px;line-height:1.6;" data-i18n="filler_pkg_desc">კონტურის გაუმჯობესება, მოცულობის დამატება, ღრმა დატენიანება. ბუნებრივი შედეგი.</div>
+          <div class="price-package-price" data-i18n="price_consult">კონსულტაცია — უფასო</div>
+        </div>
+      </div>
+      <div style="margin-top:24px;padding:20px 24px;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);border-radius:14px;font-size:0.84rem;color:var(--text-mid);line-height:1.7;" data-i18n="botox_note">
+        📞 ბოტოქსსა და ფილერზე ფასი ინდივიდუალურია — პრეპარატის რაოდენობისა და ზონის მიხედვით. გთხოვთ, დაგვიკავშირდეთ ან ეწვიოთ ექიმ-კოსმეტოლოგს კონსულტაციისთვის.
+      </div>
+    </div>
+
+    <!-- ── Body FX ── -->
+    <div id="tab-bodyfx" class="price-panel">
+      <div class="price-panel-header">
+        <div class="price-panel-title">BODY FX (INMODE) 🇺🇸</div>
+        <p class="price-panel-desc" data-i18n="bodyfx_desc">BODY FX არის რევოლუციური არაქირურგიული ლიპოლიზის პროცედურა ქსოვილის ადგილობრივი კორექციისთვის, რომელიც დაფუძნებულია რადიოსიხშირული დიათერმიისა და ელექტროპორაციის მეთოდზე.</p>
+      </div>
+
+      <div class="price-grid-2">
+        <div>
+          <div class="price-category">
+            <div class="price-cat-label" data-i18n="bodyfx_abdomen">მუცელი</div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="bf_1proc">1 პროცედურა</div>
+              </div>
+              <div class="price-item-price">390₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="bf_course">კურსი: 5 პ. + 273₾ თ.</div>
+              </div>
+              <div class="price-item-price">1365₾</div>
+            </div>
+          </div>
+          <div class="price-category">
+            <div class="price-cat-label" data-i18n="bodyfx_sides">გვერდები</div>
+            <div class="price-item">
+              <div class="price-item-info"><div class="price-item-name" data-i18n="bf_1proc">1 პროცედურა</div></div>
+              <div class="price-item-price">320₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info"><div class="price-item-name" data-i18n="bf_course_sides">კურსი: 5 პ. + 224₾ თ.</div></div>
+              <div class="price-item-price">1120₾</div>
+            </div>
+          </div>
+          <div class="price-category">
+            <div class="price-cat-label" data-i18n="bodyfx_arms">ხელები</div>
+            <div class="price-item">
+              <div class="price-item-info"><div class="price-item-name" data-i18n="bf_1proc">1 პროცედურა</div></div>
+              <div class="price-item-price">320₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info"><div class="price-item-name" data-i18n="bf_course_sides">კურსი: 5 პ. + 224₾ თ.</div></div>
+              <div class="price-item-price">1120₾</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="price-category">
+            <div class="price-cat-label" data-i18n="bodyfx_thighs">ტეძები</div>
+            <div class="price-item">
+              <div class="price-item-info"><div class="price-item-name" data-i18n="bf_1proc">1 პროცედურა</div></div>
+              <div class="price-item-price">390₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info"><div class="price-item-name" data-i18n="bf_course">კურსი: 5 პ. + 273₾ თ.</div></div>
+              <div class="price-item-price">1365₾</div>
+            </div>
+          </div>
+          <div class="price-category">
+            <div class="price-cat-label" data-i18n="bodyfx_glutes">დუნდულები</div>
+            <div class="price-item">
+              <div class="price-item-info"><div class="price-item-name" data-i18n="bf_1proc">1 პროცედურა</div></div>
+              <div class="price-item-price">390₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info"><div class="price-item-name" data-i18n="bf_course">კურსი: 5 პ. + 273₾ თ.</div></div>
+              <div class="price-item-price">1365₾</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="price-category" style="margin-top:20px;">
+        <div class="price-cat-label" data-i18n="bodyfx_complex">კომპლექსი · BODY FX მაქსიმუმ</div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name" data-i18n="bodyfx_complex_name">კომპლექსი | მუცელი, გვერდები, ბარდაყები, დუნდულები</div>
+            <div class="price-item-desc" data-i18n="bf_1proc">1 პროცედურა</div>
+          </div>
+          <div class="price-item-price">1043₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name" data-i18n="bodyfx_complex_course">კომპლექსური კურსი: 5 პ. + 730₾ თ.</div>
+          </div>
+          <div class="price-item-price">3650₾</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Biorevitalization ── -->
+    <div id="tab-biorev" class="price-panel">
+      <div class="price-panel-header">
+        <div class="price-panel-title" data-i18n="biorev_title">ბიორევიტალიზაციის ბუსტერები · იტალია</div>
+        <p class="price-panel-desc" data-i18n="biorev_desc">პრემიუმ ბიორევიტალიზაციის ბუსტერები კანის ღრმა დატენიანების, ელასტიურობის აღდგენისა და გამოკვეთილი გაახალგაზრდავებისთვის. * ფასდაკლება მოქმედებს კურსის გადახდისას.</p>
+      </div>
+
+      <div class="price-category">
+        <div class="price-cat-label" data-i18n="biorev_cat">ბიორევიტალ. ბუსტ. · Italy</div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">SKIN BOOSTER BIOR5 (6 ML)</div>
+            <div class="price-item-desc" data-i18n="bior5_desc">კურსი: 3 პ. — 129₾ + 430₾ თ. · ჩვ.: ვლინ. დეჰ. კანი, და. ბ.</div>
+          </div>
+          <div class="price-item-price">480₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">INNEA AQUA (2 ML)</div>
+            <div class="price-item-desc" data-i18n="innea_desc">ღრმა დატენიანება · Hyaluronic Acid</div>
+          </div>
+          <div class="price-item-price">450₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">INNEA CLASSIC (2 ML)</div>
+            <div class="price-item-desc" data-i18n="innea_desc">ღრმა დატენიანება · Hyaluronic Acid</div>
+          </div>
+          <div class="price-item-price">450₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">INNEA EVIDENCE (2 ML)</div>
+            <div class="price-item-desc" data-i18n="innea_desc">ღრმა დატენიანება · Hyaluronic Acid</div>
+          </div>
+          <div class="price-item-price">450₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">CALYRA LUX 5 (2 ML)</div>
+            <div class="price-item-desc" data-i18n="calyra_desc">კომპლ. ბიო. · კ. ელ. და საბ. ამ.</div>
+          </div>
+          <div class="price-item-price">435₾</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding:16px 20px;background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);border-radius:12px;font-size:0.82rem;color:var(--text-mid);" data-i18n="biorev_note">
+        ✨ ფასდაკლება მოქმედებს კურსის გადახდისას — ჩანვლება პროცედურის სრულ კურსებზეა.
+      </div>
+    </div>
+
+    <!-- ── Mesotherapy ── -->
+    <div id="tab-mezo" class="price-panel">
+      <div class="price-panel-header">
+        <div class="price-panel-title" data-i18n="mezo_title">მეზოთერაპია</div>
+        <p class="price-panel-desc" data-i18n="mezo_desc">პერიორბიტალური ზონა | თვალები — ბიორეპარაცია. სამხრეთ კორეა.</p>
+      </div>
+
+      <div class="price-category">
+        <div class="price-cat-label" data-i18n="mezo_cat1">პერიორბიტ. ზ. · South Korea</div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">PDRN CRYSTAL 1.5 ml</div>
+            <div class="price-item-desc" data-i18n="mezo_pdrn">ანტიჟელ. ბ., ანჟ. კ., ა. ბ. ო. · სამ. კ.</div>
+          </div>
+          <div class="price-item-price">150₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">AMBER PRO 1.5 ml</div>
+            <div class="price-item-desc" data-i18n="mezo_amber">ბ. ნ. და სნლ. ბ. · სამ. კ.</div>
+          </div>
+          <div class="price-item-price">150₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">NEOSLIM 1.5 ml</div>
+            <div class="price-item-desc" data-i18n="mezo_neoslim">მ. ნ. ეფ. · სამ. კ.</div>
+          </div>
+          <div class="price-item-price">150₾</div>
+        </div>
+      </div>
+
+      <div class="price-category">
+        <div class="price-cat-label" data-i18n="mezo_cat2">მეზოთ. ბიორეპარაცია</div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">JEUDERM PDRN CRYSTAL + 3% HA (5 ML)</div>
+            <div class="price-item-desc" data-i18n="mezo_jeu">კ.: 5 პ. — 120₾ + 240₾ თ. · ჩვ.: პ., ბ. კ. ს., კ. მ.</div>
+          </div>
+          <div class="price-item-price">280₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">AMBER PRO PHOTOSHOP (5 ML)</div>
+            <div class="price-item-desc" data-i18n="mezo_amberp">კ.: 5 პ. — 100₾ + 280₾ თ. · ჩვ.: როზ., კა., ა. კ. დ.</div>
+          </div>
+          <div class="price-item-price">310₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">NEOSLIM (5 ML / 10 ML)</div>
+            <div class="price-item-desc" data-i18n="mezo_neoslimb">კ.: 5 პ. — 100₾ + 280₾ თ. · ჩვ.: მ. სახე, გ. ც., ტ. ბ., ნ.</div>
+          </div>
+          <div class="price-item-price">310₾&nbsp;<span style="font-size:0.85em;color:var(--text-soft);">/ 500₾</span></div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">LIGHTEN (3 ML)</div>
+            <div class="price-item-desc" data-i18n="mezo_lighten">ჩვ.: პ., კ. ს., გ. კ.</div>
+          </div>
+          <div class="price-item-price">250₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">REJUSOME (5 ML)</div>
+            <div class="price-item-desc" data-i18n="mezo_reju">კ.: 5 პ. — 130₾ + 440₾ თ. · ბ. ტ. ა. პ., ა., ა. პ., ო. ა.</div>
+          </div>
+          <div class="price-item-price">500₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">VITAL NAD+ (5 ML)</div>
+            <div class="price-item-desc" data-i18n="mezo_vital">კ.: 3 პ. — 900₾ + 300₾ თ. · ბ. ტ. ე., ა. პ. ა., გ. ე.</div>
+          </div>
+          <div class="price-item-price">350₾</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Hair Therapy ── -->
+    <div id="tab-hair" class="price-panel">
+      <div class="price-panel-header">
+        <div class="price-panel-title" data-i18n="hair_title">თმის ტვინის თერაპია & PRF</div>
+        <p class="price-panel-desc" data-i18n="hair_desc">პროფ. თმის ტვ. ბ. და PRF პლ. თ. — ფიბრინ. და ზ. ფ. გამ. პლ. ი. ს. ტ. დ. ე.: დ. რ. ე., ე. ა., პ., ნ. და ს. თ.</p>
+      </div>
+
+      <div class="price-category">
+        <div class="price-cat-label" data-i18n="hair_scalp">თმის ტენ. თ.</div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">AESCALP BOOSTER (3 ML) · იტ.</div>
+            <div class="price-item-desc" data-i18n="hair_aescalp">კ.: 6 პ. — 800₾ + 133₾ თ. პ.</div>
+          </div>
+          <div class="price-item-price">150₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">PRF BOOST (ფიბრინის პლ. თ.)</div>
+            <div class="price-item-desc" data-i18n="hair_prf">კ.: 6 პ. — 1680₾ + 280₾ თ. პ.</div>
+          </div>
+          <div class="price-item-price">350₾</div>
+        </div>
+      </div>
+
+      <div class="price-category">
+        <div class="price-cat-label" data-i18n="prf_face">PRF BOOST — სახე (პლ. თ.)</div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name" data-i18n="prf_periorbital">პერიორბიტ. ზ. (თვ.), 1 სინჟ.</div>
+          </div>
+          <div class="price-item-price">240₾</div>
+        </div>
+        <div class="price-item">
+          <div class="price-item-info">
+            <div class="price-item-name">FULL FACE, 2 სინჟ.</div>
+          </div>
+          <div class="price-item-price">350₾</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding:16px 20px;background:rgba(242,167,184,0.1);border:1px solid rgba(224,122,150,0.2);border-radius:12px;font-size:0.82rem;color:var(--text-mid);line-height:1.7;" data-i18n="prf_note">
+        🌿 ჩვ.: დ. რ. ე; ე. ა., პ., ნ. და ს. თ.; კ. ს.; ა. პ. ა. ა. <strong>საგრძნოვ. სინ. სის. სა. ა.!</strong>
+      </div>
+    </div>
+
+    <!-- ── SPA მასაჟი ── -->
+    <div id="tab-spamassage" class="price-panel">
+      <div class="price-panel-header">
+        <div class="price-panel-title" data-i18n="spamsg_title">SPA მასაჟი</div>
+        <p class="price-panel-desc" data-i18n="spamsg_desc">პრემიუმ SPA მასაჟის არჩევანი აესთეტიკ. პრო კლინიკის მიერ და გამოცდილების ადგილი.</p>
+      </div>
+
+      <div class="price-grid-2">
+        <div>
+          <div class="price-category">
+            <div class="price-cat-label" data-i18n="spamsg_classic">კლასიკური მასაჟი</div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="spamsg_back">ზურგის მასაჟი</div>
+                <div class="price-item-desc" data-i18n="spamsg_back_desc">კლასიკური ზურგის მასაჟი</div>
+              </div>
+              <div class="price-item-price">35წ. — 80₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="spamsg_feet">ფეხის მასაჟი</div>
+                <div class="price-item-desc" data-i18n="spamsg_feet_desc">დამამჯვიდებელი ფეხის მასაჟი</div>
+              </div>
+              <div class="price-item-price">30წ. — 80₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="spamsg_body">სხეოულის მასაჟი</div>
+                <div class="price-item-desc" data-i18n="spamsg_body_desc">კლასიკური სრული სხეოულის მასაჟი</div>
+              </div>
+              <div class="price-item-price">60წ. 130₾ &nbsp;|&nbsp; 90წ. 150₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="spamsg_bodyface">სხეოულისა და სახის მასაჟი</div>
+                <div class="price-item-desc" data-i18n="spamsg_bodyface_desc">კლ. სრული სხ. მასაჟი + ლიმფოდრენჟის სახის მასაჟი</div>
+              </div>
+              <div class="price-item-price">90წ. — 160₾</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="price-category">
+            <div class="price-cat-label" data-i18n="spamsg_special">სპეციალური მასაჟი</div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="spamsg_anticell">ანტიცელულიტური მასაჟი</div>
+              </div>
+              <div class="price-item-price">60წ. — 140₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="spamsg_face">სახის მასაჟი</div>
+                <div class="price-item-desc" data-i18n="spamsg_face_desc">ლიმფოდრენჟის სახის მასაჟი</div>
+              </div>
+              <div class="price-item-price">30წ. — 100₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name">Relax მასაჟი</div>
+                <div class="price-item-desc" data-i18n="spamsg_relax_desc">სარელაქსაციო მასაჟი ზეთებითა და არომათერაპიის გამოყენებით</div>
+              </div>
+              <div class="price-item-price">60წ. 120₾ &nbsp;|&nbsp; 90წ. 160₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="spamsg_lympho">სხ. ლიმფოდრენჟის თერაპია</div>
+                <div class="price-item-desc" data-i18n="spamsg_lympho_desc">ააქტიურებს მეტაბ., ამცირებს შემუჭ. და მოცულ.</div>
+              </div>
+              <div class="price-item-price">40წ. — 140₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name">გუაშა მასაჟი</div>
+                <div class="price-item-desc" data-i18n="spamsg_guasha_desc">კანის ს. გაუმჯ., ლიმფ. დრენჟის ეფექტი</div>
+              </div>
+              <div class="price-item-price">40წ. — 140₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name" data-i18n="spamsg_sport">სპორტული მასაჟი</div>
+                <div class="price-item-desc" data-i18n="spamsg_sport_desc">კუნთების დაძაბულობის მოხსნებისთვის</div>
+              </div>
+              <div class="price-item-price">60წ. — 140₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name">Stone Therapy</div>
+                <div class="price-item-desc" data-i18n="spamsg_stone_desc">ცხელი ბაზალტის ქვ. მასაჟი — ბიოაქტ. ნივთილებები</div>
+              </div>
+              <div class="price-item-price">30წ. — 130₾</div>
+            </div>
+            <div class="price-item">
+              <div class="price-item-info">
+                <div class="price-item-name">Lomi Lomi</div>
+                <div class="price-item-desc" data-i18n="spamsg_lomilomi_desc">უნიკალური ჰავაიური მასაჟი — ღრმა რელ. და სტრესის მოსახსნელად</div>
+              </div>
+              <div class="price-item-price">80წ. — 180₾</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SPA რიტუალი ── -->
+    <div id="tab-sparitual" class="price-panel">
+      <div class="price-panel-header">
+        <div class="price-panel-title" data-i18n="spar_title">SPA რიტუალი</div>
+        <p class="price-panel-desc" data-i18n="spar_desc">სრული სხეოლის კომპლექსური SPA პროგრამები 90 წუთიანი. სილუეტის ფორმირება, დეტოქსი და გაახალგაზრდავება — ერთ-ერთი იუნიკალური.</p>
+      </div>
+
+      <!-- Italian Body Sculp -->
+      <div class="price-category">
+        <div class="price-cat-label">ITALIAN BODY SCULP CEREMONY 🇮🇹</div>
+        <div class="price-package" style="margin-bottom:16px;">
+          <div class="price-package-tag" data-i18n="spar_silhouette">სილუეტის ფორმირება · კანის ელასტიურობა · ცელულიტან ბრძოლა</div>
+          <div class="price-package-name" style="font-size:0.9rem;color:var(--text-mid);margin:6px 0;">90 წუთი &nbsp;&middot;&nbsp; <span style="color:var(--rose-deep);font-family:'Cormorant Garamond',serif;font-size:1.2rem;">250₾</span></div>
+          <ol style="font-size:0.82rem;color:var(--text-soft);line-height:1.85;padding-left:18px;margin-top:8px;">
+            <li><strong>Apricot Micro Scrub</strong> — კანის ნაზი აბრაზიული პილინგი მინერალებითა და ზეთებით</li>
+            <li><strong>Boost wrap</strong> — ინტენსიური მოდელირების შეფუთვა მოცულობის შეხამგირებლად</li>
+            <li><strong>Warm Gel for Fibrous and Adipose</strong> — ლიმფოდრენჟი, შემცვებების მოცილება</li>
+            <li><strong>+HARMONYPULSE PRO</strong></li>
+            <li><strong>მსუბუქი მასაჟი</strong> Cellulite Cream-თან — კანის ელასტიურობისთვის</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Mediterranean Detox -->
+      <div class="price-category">
+        <div class="price-cat-label">MEDITERRANEAN DETOX RITUAL 🍋</div>
+        <div class="price-package" style="margin-bottom:16px;">
+          <div class="price-package-tag" data-i18n="spar_detox">გამაჯმენდი ფრ. · ტოქს. მოც. · კან. ტურგორის გაუმჯ.</div>
+          <div class="price-package-name" style="font-size:0.9rem;color:var(--text-mid);margin:6px 0;">90 წუთი &nbsp;&middot;&nbsp; <span style="color:var(--rose-deep);font-family:'Cormorant Garamond',serif;font-size:1.2rem;">240₾</span></div>
+          <ol style="font-size:0.82rem;color:var(--text-soft);line-height:1.85;padding-left:18px;margin-top:8px;">
+            <li><strong>Salt and Sugar Lipogel Scrub</strong> — კანის ნაზი ზმენდა დეტოქსის ეფექტით</li>
+            <li><strong>Cryo Sculpt</strong> — შეფუთვა, ლიმფოდრენჟის და კან. სიმქვრივის გასაუმჯობ.</li>
+            <li><strong>ლიმფ. მასაჟი</strong> Cold Draining Firming Gel-ით — ლიმფოდრენჟი, შემუჭვების მოცილება</li>
+            <li><strong>+HARMONYPULSE PRO</strong></li>
+            <li><strong>მსუბუქი მასაჟი</strong> Reducing Cream-ით — კანის ელასტიურობისთვის</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Luxury Anti-Age -->
+      <div class="price-category">
+        <div class="price-cat-label">LUXURY ANTI-AGE BODY CEREMONY ✨</div>
+        <div class="price-package" style="margin-bottom:16px;">
+          <div class="price-package-tag" data-i18n="spar_antiage">კანის კვებისა და გაახალგაზრდავების პროგრამა</div>
+          <div class="price-package-name" style="font-size:0.9rem;color:var(--text-mid);margin:6px 0;">90 წუთი &nbsp;&middot;&nbsp; <span style="color:var(--rose-deep);font-family:'Cormorant Garamond',serif;font-size:1.2rem;">265₾</span></div>
+          <ol style="font-size:0.82rem;color:var(--text-soft);line-height:1.85;padding-left:18px;margin-top:8px;">
+            <li><strong>ნაზი ხილის პილინგი</strong> — კანის ზედაპირული ფენის ნაზი პილინგი</li>
+            <li><strong>Thermo Sculpt</strong> — შეფუთვა კანის ღრმა დატ. + ნჟდების და სიმქვრივ. გასაუმჯობ.</li>
+            <li><strong>Relax მასაჟი</strong> — რელაქსაციური მასაჟი ზეთებითა და არომ. გამოყენებით</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Silhouette Harmony Ritual -->
+      <div class="price-category">
+        <div class="price-cat-label">SILHOUETTE HARMONY RITUAL 🌿</div>
+        <div class="price-package" style="margin-bottom:16px;">
+          <div class="price-package-tag" data-i18n="spar_sh_tag">ჰარმონიზაციის, მოდუნებისა და ბალანსის აღდგენის რიტუალი</div>
+          <div class="price-package-name" style="font-size:0.9rem;color:var(--text-mid);margin:6px 0;">90 წუთი &nbsp;&middot;&nbsp; <span style="color:var(--rose-deep);font-family:'Cormorant Garamond',serif;font-size:1.2rem;">240₾</span></div>
+          <ol style="font-size:0.82rem;color:var(--text-soft);line-height:1.85;padding-left:18px;margin-top:8px;">
+            <li><strong>Smoothing Scrub</strong> — კანის ნაზი პილინგი მინერალებითა და ზეთებით</li>
+            <li><strong>Slim Contour Wrap</strong> — სხეულის შეფუთვა კონტურისთვის + HARMONYPULSE PRO</li>
+            <li><strong>ლიმფოდრენჟის მასაჟი</strong> — მეტაბოლიზმის გააქტიურება, შემუჭვებისა და მოცულობის შემცირება</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- After Flight Recovery Ritual -->
+      <div class="price-category">
+        <div class="price-cat-label">AFTER FLIGHT RECOVERY RITUAL ✈️</div>
+        <div class="price-package" style="margin-bottom:16px;">
+          <div class="price-package-tag" data-i18n="spar_af_tag">ფრენის და Jetlag-ის შემდგომი აღდგენის პროგრამა</div>
+          <div class="price-package-name" style="font-size:0.9rem;color:var(--text-mid);margin:6px 0;">140 წუთი &nbsp;&middot;&nbsp; <span style="color:var(--rose-deep);font-family:'Cormorant Garamond',serif;font-size:1.2rem;">295₾</span></div>
+          <ol style="font-size:0.82rem;color:var(--text-soft);line-height:1.85;padding-left:18px;margin-top:8px;">
+            <li><strong>ლიმფოდრენჟის მასაჟი</strong> Firming Draining Gel-ით — ლიმფოდრენჟი, შემუჭვების შემცირება</li>
+            <li><strong>შეფუთვა Detox Modeling Gel-ით</strong> — ლიმფოდრენჟი და კანის სიმქვრივის გაუმჯობესება + HARMONYPULSE PRO</li>
+            <li><strong>Stone therapy</strong> — თბილი ბაზალტის ქვების მასაჟი დაჭიმულ ადგილებსა და ბიოაქტიურ წერტილებზე</li>
+            <li><strong>Oxygen & Glow Facial</strong> — სახის ექსპრეს მკურნალობა შემუჭვების შესამცირებლად, ღრმა დატენიანებისთვის და კვებისთვის</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- In Vino Veritas -->
+      <div class="price-category">
+        <div class="price-cat-label">IN VINO VERITAS 🍷</div>
+        <div class="price-package" style="margin-bottom:16px;">
+          <div class="price-package-tag" data-i18n="spar_iv_tag">ახალგაზრდობის, შთაგონებისა და მგრძნობიარობის რიტუალი, რომელიც ვაზის ძალაზეა დაფუძნებული</div>
+          <div class="price-package-name" style="font-size:0.9rem;color:var(--text-mid);margin:6px 0;">120 წუთი &nbsp;&middot;&nbsp; <span style="color:var(--rose-deep);font-family:'Cormorant Garamond',serif;font-size:1.2rem;">265₾</span></div>
+          <ol style="font-size:0.82rem;color:var(--text-soft);line-height:1.85;padding-left:18px;margin-top:8px;">
+            <li><strong>ყურძნით გამოღვიძება</strong> — სხეულის ღვინის პილინგი ყურძნის წიპწების ნაწილაკებით და წითელი ღვინის ექსტრაქტით</li>
+            <li><strong>ღვინის შეფუთვა</strong> — ყურძნის ექსტრაქტით, წითელი ღვინით, ყურძნის წიპწების ზეთით და მინერალებით</li>
+            <li><strong>Wine Harmony Massage</strong> — ყურძნის წიპწების ზეთით მასაჟი მაქსიმალური რელაქსაციისა და ლიმფოდრენჟისთვის</li>
+            <li><strong>Wine Essence Face Ritual</strong> — ექსპრეს მკურნალობა ვაზის ექსტრაქტზე დაფუძნებული შრატისა და ნიღბის გამოყენებით</li>
+            <li><strong>Veritas Moment</strong> — რიტუალი სრულდება ექსკლუზიური ქართული ღვინის ერთი ჭიქით</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+</section>
+
+<!-- ══════════ WHY US ══════════ -->
+<section id="why">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow" data-i18n="why_eyebrow">რატომ ჩვენ</span>
+      <h2 class="section-title" data-i18n="why_title">სანდოობა & <em>ხარისხი</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card" data-delay="0">
+        <span class="why-icon">👩‍⚕️</span>
+        <div class="why-label" data-i18n="why1_title">სპეციალისტები</div>
+        <p class="why-text" data-i18n="why1_text">სერტიფიცირებული კოსმეტოლოგები საუკეთესო გამოცდილებით</p>
+      </div>
+      <div class="why-card" data-delay="100">
+        <span class="why-icon">🔬</span>
+        <div class="why-label" data-i18n="why2_title">პრემიუმ პრეპარატები</div>
+        <p class="why-text" data-i18n="why2_text">Harmoni Castle, Jeuderm, Aesthetical — ლიცენზირებული ევროპული ბრენდები</p>
+      </div>
+      <div class="why-card" data-delay="200">
+        <span class="why-icon">🌟</span>
+        <div class="why-label" data-i18n="why3_title">5000+ კლიენტი</div>
+        <p class="why-text" data-i18n="why3_text">ხუთ ათასზე მეტი ბედნიერი კლიენტი ჩვენი საუკეთესო სიამაყეა</p>
+      </div>
+      <div class="why-card" data-delay="300">
+        <span class="why-icon">🛡️</span>
+        <div class="why-label" data-i18n="why4_title">უსაფრთხოება</div>
+        <p class="why-text" data-i18n="why4_text">ყველა პროცედურა ტარდება სტერილურ, უსაფრთხო გარემოში</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow" data-i18n="contact_eyebrow">კონტაქტი</span>
+      <h2 class="section-title" data-i18n="contact_title">დაუკავშირდით <em>ჩვენ</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-block" id="hours-block">
+        <div class="contact-block-title"><span>🕐</span> <span data-i18n="hours_title">სამუშაო საათები</span></div>
+        <ul class="hours-list">
+          <li><span class="day" data-i18n="day_mon">ორშაბათი</span><span class="time">10:00 – 20:00</span></li>
+          <li><span class="day" data-i18n="day_tue">სამშაბათი</span><span class="time">10:00 – 20:00</span></li>
+          <li><span class="day" data-i18n="day_wed">ოთხშაბათი</span><span class="time">10:00 – 20:00</span></li>
+          <li><span class="day" data-i18n="day_thu">ხუთშაბათი</span><span class="time">10:00 – 20:00</span></li>
+          <li><span class="day" data-i18n="day_fri">პარასკევი</span><span class="time">10:00 – 20:00</span></li>
+          <li><span class="day" data-i18n="day_sat">შაბათი</span><span class="time">10:00 – 20:00</span></li>
+          <li><span class="day" data-i18n="day_sun">კვირა</span><span class="time">10:00 – 20:00</span></li>
+        </ul>
+      </div>
+      <div class="contact-block right" id="contact-info-block">
+        <div class="contact-block-title"><span>📋</span> <span data-i18n="contacts_title">კონტაქტი & სოციალური</span></div>
+        <div class="contact-items">
+          <a href="tel:+995555335303" class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-info-label" data-i18n="label_phone">ტელეფონი</div>
+              <div class="contact-info-value">+995 555 335 303</div>
+            </div>
+          </a>
+          <a href="https://www.instagram.com/aesthetic.pro.tbilisi/" target="_blank" rel="noopener" class="contact-item">
+            <div class="contact-icon" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);">📸</div>
+            <div>
+              <div class="contact-info-label">Instagram</div>
+              <div class="contact-info-value">@aesthetic.pro.tbilisi</div>
+            </div>
+          </a>
+          <a href="https://www.facebook.com/aesthetic.pro.tbilisi/" target="_blank" rel="noopener" class="contact-item">
+            <div class="contact-icon" style="background:linear-gradient(135deg,#1877f2,#0d5ecf);">👤</div>
+            <div>
+              <div class="contact-info-label">Facebook</div>
+              <div class="contact-info-value">Aesthetic Pro Tbilisi</div>
+            </div>
+          </a>
+          <a href="https://www.google.com/maps/place/Aesthetic+Pro+Clinic/@41.710193,44.7804836,17z" target="_blank" rel="noopener" class="contact-item">
+            <div class="contact-icon" style="background:linear-gradient(135deg,#34a853,#118a37);">📍</div>
+            <div>
+              <div class="contact-info-label" data-i18n="label_address">მისამართი</div>
+              <div class="contact-info-value">Aesthetic Pro Clinic, Tbilisi</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MAP ══════════ -->
+<section id="map-section">
+  <div class="container">
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2977.4!2d44.7804836!3d41.710193!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40440d71e40ad25f%3A0xeb96a84011926944!2sAesthetic%20Pro%20Clinic!5e0!3m2!1sen!2sge!4v1"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Aesthetic Pro Clinic Location"
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 3D SCENE ══════════ -->
+<section id="scene-3d">
+  <div class="section-header" style="padding-top:70px;">
+    <span class="section-eyebrow" style="color:var(--rose)!important;">Experience</span>
+    <h2 class="section-title" style="color:white;" data-i18n="scene_title">სილამაზის <em style="color:var(--rose);">სამყარო</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <canvas id="three-canvas"></canvas>
+  <div class="scene-overlay-text">
+    <p data-i18n="scene_quote">Beauty is not in the face; beauty is a light in the heart.</p>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">
+          <img src="images/logo1.jpg" alt="Aesthetic Pro Clinic" />
+          <span class="footer-brand-name">Aesthetic Pro Clinic</span>
+        </div>
+        <p class="footer-tagline" data-i18n="footer_tagline">პრემიუმ კოსმეტოლოგიური კლინიკა თბილისში. ჩვენ ვზრუნავთ თქვენს სილამაზეზე პროფესიონალიზმით.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/aesthetic.pro.tbilisi/" target="_blank" rel="noopener" class="social-btn">📸</a>
+          <a href="https://www.facebook.com/aesthetic.pro.tbilisi/" target="_blank" rel="noopener" class="social-btn">👤</a>
+          <a href="tel:+995555335303" class="social-btn">📞</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title" data-i18n="footer_services">სერვისები</div>
+        <ul class="footer-links">
+          <li><a href="#prices" onclick="showTab('hydra')">HydraFacial Syndeo</a></li>
+          <li><a href="#prices" onclick="showTab('morpheus')">Morpheus 8 INMODE</a></li>
+          <li><a href="#prices" onclick="showTab('lumecca')">Lumecca IPL</a></li>
+          <li><a href="#prices" onclick="showTab('spa')" data-i18n="tab_spa_short">სახის სპა</a></li>
+          <li><a href="#prices" onclick="showTab('peeling')" data-i18n="tab_peeling_short">პილინგი</a></li>
+          <li><a href="#prices" onclick="showTab('botox')">Botox & Filler</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title" data-i18n="footer_info">ინფორმაცია</div>
+        <ul class="footer-links">
+          <li><a href="tel:+995555335303">+995 555 335 303</a></li>
+          <li><a href="#contact">10:00 – 20:00</a></li>
+          <li><a href="https://www.google.com/maps/place/Aesthetic+Pro+Clinic/@41.710193,44.7804836,17z" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><a href="https://www.instagram.com/aesthetic.pro.tbilisi/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/aesthetic.pro.tbilisi/" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Aesthetic Pro Clinic. All rights reserved.</span>
+      <span class="footer-credit">Made with <span>♥</span> in Tbilisi</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ SCRIPTS ══════════ -->
+<script>
+/* ══ i18n TRANSLATIONS ══ */
+const T = {
+  ge: {
+    nav_services: 'სერვისები', nav_prices: 'ფასები', nav_about: 'ჩვენ შესახებ',
+    nav_contact: 'კონტაქტი', nav_location: 'ლოკაცია', nav_call: '📞 დარეკეთ',
+    hero_badge: 'Premium Cosmetology Clinic · Tbilisi',
+    hero_subtitle: '5,000+ დაკმაყოფილებული კლიენტი · თბილისი',
+    hero_btn_prices: 'ფასები →',
+    stat_clients: '+ დაკმაყოფილებული კლიენტი', stat_days: 'დღე გახსნილი',
+    stat_hours: 'სამუშაო საათები', stat_services: 'პრემიუმ სერვისი',
+    services_eyebrow: 'ჩვენი სერვისები', services_title: 'პრემიუმ <em>კოსმეტოლოგია</em>',
+    svc1_name: 'ესთეტ. კოსმეტოლოგია',
+    svc1_desc: 'HydraFacial Syndeo — დაპატენტებული ამერიკული არაინვაზიური პროცედურა კანის ღრმა წმენდის, დატენიანებისა და ბრწყინვალებისთვის.',
+    svc1_tag: 'HydraFacial',
+    svc2_name: 'აპარ. კოსმეტოლოგია',
+    svc2_desc: 'Morpheus 8 & Lumecca IPL — ინოვაციური, არაქირურგიული პროცედურები. RF ლიფტინგი, ფოტოგაახალგაზრდავება და პიგმენტაციის მკურნალობა.',
+    svc2_tag: 'Morpheus 8 · IPL',
+    svc3_name: 'Botox & Filler',
+    svc3_desc: 'ბოტოქსი — კუნთების მოდუნება, ნაოჭების გაქრობა. ფილერი — ჰიალურონის მჟავით კონტურის გაუმჯობესება ბუნებრივი შედეგით.',
+    svc3_tag: 'ანტი-ეიჯინგი',
+    svc4_name: 'სახის სპა',
+    svc4_desc: 'სახის სპა პროგრამები Harmony Castle და Jeuderm ბრენდებით. გასუფთავება, დეტოქსი, ლიფტინგი და ღრმა დატენიანება.',
+    svc4_tag: 'Spa Program',
+    svc5_name: 'პილინგი',
+    svc5_desc: 'პროფესიონალური ქიმიური პილინგები — TMC 3, Oenanthe, Lighten, Mandelico 50% და სხვა. იტალიური და კორეული ბრენდები.',
+    svc5_tag: 'Chemical Peel',
+    svc6_name: 'კოს. + სელექცია',
+    svc6_desc: 'ინდივიდუალური კანის ანალიზი და თქვენთვის მორგებული სამკურნალო პროგრამის შედგენა.',
+    svc6_tag: 'კონსულტაცია',
+    prices_eyebrow: 'სერვისების ფასები', prices_title: 'ჩვენი <em>ფასები</em>',
+    tab_hydra: '💧 HydraFacial', tab_morpheus: '⚡ Morpheus 8', tab_lumecca: '💡 Lumecca IPL',
+    tab_spa: '🧖 სპა პროგრამები', tab_peeling: '✨ პილინგი', tab_botox: '💉 Botox & Filler',
+    tab_spa_short: 'სახის სპა', tab_peeling_short: 'პილინგი',
+    hydra_desc: 'დაპატენტებული ამერიკული არაინვაზიური აპარატული პროცედურა კანის ღრმა წმენდის, დატენიანებისა და ბრწყინვალებისთვის.',
+    hydra_cat1: 'ძირითადი პროცედურა', hydra_main_desc: 'დაპატენტებული ამერიკული არაინვაზიური პრემიუმ პროცედურა',
+    hydra_cat2: 'HydraFacial + Boosters', hydra_cat3: 'სეომ ბუსტერები (დამატება)',
+    hydra_jlo: 'ფოტოშოპის ეფეექტი', hydra_babor: 'ღრმა დატენიანება',
+    hydra_vitac: 'კანის გაილავება და ბრწყინვალება', hydra_glysal: 'ანთების საწინააღმდეგო მოქმედება და პილინგი',
+    hydra_eye: 'Anti-age და ლიმფური დრენაჟის ეფექტი', hydra_lip: 'ღრმა დატენიანება და ექსფოლიაცია',
+    morpheus_desc: 'ინოვაციური არაქირURGIული პროცედურა, ფრაქციული მიკრონემსიანი RF ლიფტინგი.',
+    morpheus_face: 'სახე', morpheus_body: 'სხეული', morpheus_package: 'ყოვლისმომცველი პაკეტი',
+    m_full: 'მთლიანი სახე + კისერი + დეკოლტე', m_upper: 'ზედა მესამედი', m_mid: 'შუა მესამედი',
+    m_lower: 'ქვედა მესამედი', m_all3: 'ქვედა + შუა + ზედა მესამედი', m_decolte: 'დეკოლტე',
+    m_wrist: 'ხელის მაჯა', m_arms: 'ხელები', m_abdomen: 'მუცელი',
+    m_abdomen_sides: 'მუცელი + გვერდები', m_knees: 'მუხლები', m_hips: 'ბარდაყების შიდა და გარე ნაწილი',
+    package_label: 'BEST VALUE PACKAGE', m_pkg_name: 'Morpheus 8 — სრული გაახალგაზრდავების პაკეტი',
+    m_pkg_incl: 'სახე: მთლიანი სახე + კისერი + დეკოლტე',
+    lumecca_desc: 'ინოვაციური IPL პულსური სინათლის ტექნოლოგია. ფოტოგაახალგაზრდავება, პიგმენტაცია, სისხლძარღვოვანი პათოლოგია. აშშ · ისრაელი.',
+    lumecca_photo: 'სახის ფოტოგაახალგაზრდავება', lumecca_vascular: 'სისხლძარღვთა პათოლოგიების მკურნალობა',
+    lumecca_body: 'სხეული (პიგმენტები)', l_full: 'მთელი სახე + კისერი + დეკოლტე',
+    l_face: 'სახე', l_neck: 'კისერი', l_decolte: 'დეკოლტე',
+    l_pigment_treat: 'პიგმენტაციის მკურნალობა', l_wrists: 'ხელების მაჯები', l_arms: 'ხელები',
+    spa_title: 'სახის სპა პროგრამები', spa_desc: 'პრემიუმ სახის სპა პროგრამები Harmony Castle (იტალია) და Jeuderm (სამხრ. კორეა) ბრ.',
+    spa_deluxe: 'კანის ნაბიჯ-განახლება, BIOR 5 PEELING, ბრწყინვალება, ლიფტინგ ეფექტი',
+    spa_lighten: 'გასუფთავება და დეპიგმენტაციის პრ. მბინარე კანისთვის',
+    spa_glow: 'ექსფოლიაცია, დატენიანება, დეტოქსიკაცია · MICROTOUCH',
+    spa_reform: 'კანის ღრმა აღდგენა და გაახალგაზრდავება · MICROTOUCH',
+    spa_oxygen: 'ჟანგბადის გამდ. ღრმა დატენიანება',
+    duration_90: '1 საათი 30 წუთი',
+    peeling_title: 'პილინგი', peeling_desc: 'ქიმიური პილინგები · HARMONY CASTLE, AESTHETICAL (იტ.), JEUDERM (კორ.)',
+    peel_tmc3: 'ყველა სეზონის ბიოლუმ. პილინგი, ფოტოშოპ ეფ. · იტ.',
+    peel_oenanthe: 'ყველა სეზ. გამდ. პ., ბრწყინვ. · იტ.', peel_lighten: 'დეპიგ. და გასუფ. · იტ.',
+    peel_biot2: 'ყვ. სეზ. პ., ლიფტ.-ეფ. · იტ.', peel_mandelico: 'იდ. გამოწმ., პრობ. კ. · იტ.',
+    peel_nova: 'AHA, BHA, PHA · სამხრ. კ.', peel_letpeel: 'ანტი-ეიჯ, ღრმა · იტ.',
+    botox_title: 'Botox & Filler', botox_desc: 'ანტი-ეიჯ პროცედურები, ბუნებრივი შედეგი. კონსულტაცია სავალდებულო. ფასი ინდივ.',
+    botox_name: 'ბოტოქსი', botox_pkg_desc: 'სახ. კუნთ. მოდ., ნაოჭ. გამ. · ეფ. 4–6 თ.',
+    filler_name: 'ჰიალ. ფილერი', filler_pkg_desc: 'კ. გაუმ., მოც. დამ., ღ. დატ. · ბუნ. შედ.',
+    price_consult: 'კონსულტაცია — უფასო',
+    botox_note: '📞 ბოტოქსსა და ფილერზე ფასი ინდივიდ. — პრეპ. რაოდ. და ზონის მ. გთხოვთ, დაგვ. ან ეწვიოთ კოს. კონს.',
+    why_eyebrow: 'რატომ ჩვენ', why_title: 'სანდოობა & <em>ხარისხი</em>',
+    why1_title: 'სპეციალისტები', why1_text: 'სერტ. კოსმეტოლოგები საუკ. გამოცდ.',
+    why2_title: 'პრემიუმ პრეპარ.', why2_text: 'Harmoni Castle, Jeuderm, Aesthetical · ლიც. ევ. ბრ.',
+    why3_title: '5000+ კლიენტი', why3_text: 'ხ. ათასზე მეტი ბ. კლიენტი ჩვ. სიამ.',
+    why4_title: 'უსაფრთხოება', why4_text: 'ყვ. პ. ტ. სტ. გ.',
+    contact_eyebrow: 'კონტაქტი', contact_title: 'დაუკავშ. <em>ჩვენ</em>',
+    hours_title: 'სამუშაო საათები', contacts_title: 'კონტაქტი & სოციალური',
+    label_phone: 'ტელეფონი', label_address: 'მისამართი',
+    day_mon: 'ორშაბათი', day_tue: 'სამშაბათი', day_wed: 'ოთხშაბათი', day_thu: 'ხუთშაბათი',
+    day_fri: 'პარასკევი', day_sat: 'შაბათი', day_sun: 'კვირა',
+    scene_title: 'სილამაზის <em style="color:var(--rose);">სამყარო</em>',
+    scene_quote: 'Beauty is not in the face; beauty is a light in the heart.',
+    footer_tagline: 'პრემიუმ კოსმ. კლინიკა თბ. · ვზ. თქ. სილ. პ. და სიყ.',
+    footer_services: 'სერვისები', footer_info: 'ინფორმაცია',
+    tab_bodyfx: '🔥 Body FX', tab_biorev: '💎 ბიორევიტ.', tab_mezo: '💫 მეზოთ.', tab_hair: '🌿 თმის თ.', tab_spamassage: '💪 SPA მასაჟი', tab_sparitual: '🧘 SPA რიტუალი',
+    bodyfx_desc: 'BODY FX არის რევოლუციური არაქირურგიული ლიპოლიზის პროცედურა ქსოვილის ადგილობრივი კორექციისთვის.',
+    bodyfx_abdomen: 'მუცელი', bf_1proc: '1 პროცედურა', bf_course: 'კურსი: 5 პ. + 273₾ თ.',
+    bodyfx_sides: 'გვერდები', bf_course_sides: 'კურსი: 5 პ. + 224₾ თ.', bodyfx_arms: 'ხელები',
+    bodyfx_thighs: 'ტეძები', bodyfx_glutes: 'დუნდულები', bodyfx_complex: 'კომპლექსი · BODY FX მაქსიმუმ',
+    bodyfx_complex_name: 'კომპლექსი | მუცელი, გვერდები, ბარდაყები, დუნდულები', bodyfx_complex_course: 'კომპლექსური კურსი: 5 პ. + 730₾ თ.',
+    biorev_title: 'ბიორევიტალიზაციის ბუსტერები · იტალია', biorev_desc: 'პრემიუმ ბიორევიტალიზაციის ბუსტერები კანის ღრმა დატენიანებისთვის.',
+    biorev_cat: 'ბიორევიტალ. ბუსტ. · Italy', bior5_desc: 'კურსი: 3 პ. — 129₾ + 430₾ თ. · ჩვ.: ვლინ. დეჰ. კანი',
+    innea_desc: 'ღრმა დატენიანება · Hyaluronic Acid', calyra_desc: 'კომპლ. ბიო. · კ. ელ. და საბ. ამ.',
+    biorev_note: '✨ ფასდაკლება მოქმედებს კურსის გადახდისას.',
+    mezo_title: 'მეზოთერაპია', mezo_desc: 'პერიორბიტალური ზონა | თვალები — ბიორეპარაცია. სამხრეთ კორეა.',
+    mezo_cat1: 'პერიორბიტ. ზ. · South Korea', mezo_pdrn: 'ანტიჟელ. ბ., ანჟ. კ., ა. ბ. ო.',
+    mezo_amber: 'ბ. ნ. და სნლ. ბ.', mezo_neoslim: 'მ. ნ. ეფ.',
+    mezo_cat2: 'მეზოთ. ბიორეპარაცია', mezo_jeu: 'კ.: 5 პ. — 120₾ + 240₾ თ. · ჩვ.: პ., ბ. კ. ს.',
+    mezo_amberp: 'კ.: 5 პ. — 100₾ + 280₾ თ. · ჩვ.: როზ., კა.',
+    mezo_neoslimb: 'კ.: 5 პ. — 100₾ + 280₾ თ. · ჩვ.: მ. სახე, გ. ც.',
+    mezo_lighten: 'ჩვ.: პ., კ. ს., გ. კ.', mezo_reju: 'კ.: 5 პ. — 130₾ + 440₾ თ.',
+    mezo_vital: 'კ.: 3 პ. — 900₾ + 300₾ თ.',
+    hair_title: 'თმის ტვინის თერაპია & PRF', hair_desc: 'პროფ. თმის ტვ. ბ. და PRF პლ. თ.',
+    hair_scalp: 'თმის ტენ. თ.', hair_aescalp: 'კ.: 6 პ. — 800₾ + 133₾ თ. პ.',
+    hair_prf: 'კ.: 6 პ. — 1680₾ + 280₾ თ. პ.', prf_face: 'PRF BOOST — სახე (პლ. თ.)',
+    prf_periorbital: 'პერიორბიტ. ზ. (თვ.), 1 სინჟ.', prf_note: '🌿 ჩვ.: დ. რ. ე; ე. ა., პ., ნ. და ს. თ.',
+    spamsg_title: 'SPA მასაჟი', spamsg_desc: 'პრემიუმ SPA მასაჟის არჩევანი.',
+    spamsg_classic: 'კლასიკური მასაჟი', spamsg_back: 'ზურგის მასაჟი', spamsg_back_desc: 'კლასიკური ზურგის მასაჟი',
+    spamsg_feet: 'ფეხის მასაჟი', spamsg_feet_desc: 'დამამჯვიდებელი ფეხის მასაჟი',
+    spamsg_body: 'სხეოულის მასაჟი', spamsg_body_desc: 'კლასიკური სრული სხეოულის მასაჟი',
+    spamsg_bodyface: 'სხეოულისა და სახის მასაჟი', spamsg_bodyface_desc: 'კლ. სრული სხ. მასაჟი + ლიმფოდრენჟის სახის მასაჟი',
+    spamsg_special: 'სპეციალური მასაჟი', spamsg_anticell: 'ანტიცელულიტური მასაჟი',
+    spamsg_face: 'სახის მასაჟი', spamsg_face_desc: 'ლიმფოდრენჟის სახის მასაჟი',
+    spamsg_relax_desc: 'სარელაქსაციო მასაჟი ზეთებითა და არომათერაპიით',
+    spamsg_lympho: 'სხ. ლიმფოდრენჟის თერაპია', spamsg_lympho_desc: 'ააქტიურებს მეტაბ., ამცირებს შემუჭ. და მოცულ.',
+    spamsg_guasha_desc: 'კანის ს. გაუმჯ., ლიმფ. დრენჟის ეფექტი',
+    spamsg_sport: 'სპორტული მასაჟი', spamsg_sport_desc: 'კუნთების დაძაბულობის მოხსნებისთვის',
+    spamsg_stone_desc: 'ცხელი ბაზალტის ქვ. მასაჟი',
+    spamsg_lomilomi_desc: 'უნიკალური ჰავაიური მასაჟი — ღრმა რელ. და სტრესის მოსახსნელად',
+    spar_title: 'SPA რიტუალი', spar_desc: 'სრული სხეოლის კომპლექსური SPA პროგრამები.',
+    spar_silhouette: 'სილუეტის ფორმირება · კანის ელასტიურობა · ცელულიტან ბრძოლა',
+    spar_detox: 'გამაჯმენდი ფრ. · ტოქს. მოც. · კან. ტურგორის გაუმჯ.',
+    spar_antiage: 'კანის კვებისა და გაახალგაზრდავების პროგრამა',
+    spar_sh_tag: 'ჰარმონიზაციის, მოდუნებისა და ბალანსის აღდგენის რიტუალი',
+    spar_af_tag: 'ფრენის და Jetlag-ის შემდგომი აღდგენის პროგრამა',
+    spar_iv_tag: 'ახალგაზრდობის, შთაგონებისა და მგრძნობიარობის რიტუალი',
+  },
+  en: {
+    nav_services: 'Services', nav_prices: 'Prices', nav_about: 'About Us',
+    nav_contact: 'Contact', nav_location: 'Location', nav_call: '📞 Call Us',
+    hero_badge: 'Premium Cosmetology Clinic · Tbilisi',
+    hero_subtitle: '5,000+ Satisfied Clients · Tbilisi',
+    hero_btn_prices: 'View Prices →',
+    stat_clients: '+ Satisfied Clients', stat_days: 'Days Open',
+    stat_hours: 'Working Hours', stat_services: 'Premium Services',
+    services_eyebrow: 'Our Services', services_title: 'Premium <em>Cosmetology</em>',
+    svc1_name: 'Aesthetic Cosmetology',
+    svc1_desc: 'HydraFacial Syndeo — patented American non-invasive procedure for deep cleansing, hydration, and radiance.',
+    svc1_tag: 'HydraFacial',
+    svc2_name: 'Device Cosmetology',
+    svc2_desc: 'Morpheus 8 & Lumecca IPL — innovative non-surgical procedures. RF lifting, photo-rejuvenation and pigmentation treatment.',
+    svc2_tag: 'Morpheus 8 · IPL',
+    svc3_name: 'Botox & Filler',
+    svc3_desc: 'Botox — muscle relaxation, wrinkle reduction. Filler — hyaluronic acid for contouring and volume with natural results.',
+    svc3_tag: 'Anti-Aging',
+    svc4_name: 'Facial Spa',
+    svc4_desc: 'Facial spa programs by Harmony Castle and Jeuderm. Cleansing, detox, lifting, and deep hydration.',
+    svc4_tag: 'Spa Program',
+    svc5_name: 'Peeling',
+    svc5_desc: 'Professional chemical peels — TMC 3, Oenanthe, Lighten, Mandelico 50% and more. Italian and Korean brands.',
+    svc5_tag: 'Chemical Peel',
+    svc6_name: 'Consultation',
+    svc6_desc: 'Individual skin analysis and personalized treatment program by our professional cosmetologists.',
+    svc6_tag: 'Consultation',
+    prices_eyebrow: 'Service Prices', prices_title: 'Our <em>Prices</em>',
+    tab_hydra: '💧 HydraFacial', tab_morpheus: '⚡ Morpheus 8', tab_lumecca: '💡 Lumecca IPL',
+    tab_spa: '🧖 Spa Programs', tab_peeling: '✨ Peeling', tab_botox: '💉 Botox & Filler',
+    tab_spa_short: 'Facial Spa', tab_peeling_short: 'Peeling',
+    hydra_desc: 'Patented American non-invasive device procedure for deep skin cleansing, hydration and radiance.',
+    hydra_cat1: 'Main Procedure', hydra_main_desc: 'Patented American non-invasive premium procedure',
+    hydra_cat2: 'HydraFacial + Boosters', hydra_cat3: 'Serum Boosters (Add-on)',
+    hydra_jlo: 'Photoshop effect', hydra_babor: 'Deep hydration',
+    hydra_vitac: 'Skin brightening and radiance', hydra_glysal: 'Anti-inflammatory action and peeling',
+    hydra_eye: 'Anti-age and lymphatic drainage effect', hydra_lip: 'Deep hydration and exfoliation',
+    morpheus_desc: 'Innovative non-surgical procedure with fractional microneedling and RF lifting.',
+    morpheus_face: 'Face', morpheus_body: 'Body', morpheus_package: 'All-Inclusive Package',
+    m_full: 'Full face + neck + décolleté', m_upper: 'Upper third', m_mid: 'Middle third',
+    m_lower: 'Lower third', m_all3: 'Lower + Middle + Upper third', m_decolte: 'Décolleté',
+    m_wrist: 'Wrist', m_arms: 'Arms', m_abdomen: 'Abdomen',
+    m_abdomen_sides: 'Abdomen + sides', m_knees: 'Knees', m_hips: 'Inner and outer thighs',
+    package_label: 'BEST VALUE PACKAGE', m_pkg_name: 'Morpheus 8 — Full Rejuvenation Package',
+    m_pkg_incl: 'Face: Full face + neck + décolleté',
+    lumecca_desc: 'Innovative IPL pulsed light technology for photo-rejuvenation, pigmentation and vascular pathology treatment. USA · Israel.',
+    lumecca_photo: 'Facial Photo-Rejuvenation', lumecca_vascular: 'Vascular Pathology Treatment',
+    lumecca_body: 'Body (Pigments)', l_full: 'Full face + neck + décolleté',
+    l_face: 'Face', l_neck: 'Neck', l_decolte: 'Décolleté',
+    l_pigment_treat: 'Pigmentation Treatment', l_wrists: 'Wrists', l_arms: 'Arms',
+    spa_title: 'Facial Spa Programs', spa_desc: 'Premium facial spa programs by Harmony Castle (Italy) and Jeuderm (South Korea).',
+    spa_deluxe: 'Skin step-renewal, BIOR 5 PEELING, radiance and lifting effect',
+    spa_lighten: 'Cleansing and depigmentation program for dull skin',
+    spa_glow: 'Exfoliation, hydration, detoxification · MICROTOUCH',
+    spa_reform: 'Deep skin restoration and rejuvenation · MICROTOUCH',
+    spa_oxygen: 'Oxygen-enriched deep hydration and renewal',
+    duration_90: '1 hour 30 minutes',
+    peeling_title: 'Peeling', peeling_desc: 'Chemical peels · HARMONY CASTLE, AESTHETICAL (Italy), JEUDERM (S. Korea)',
+    peel_tmc3: 'All-season bioluminant peel, Photoshop effect · Italy',
+    peel_oenanthe: 'All-season enriched peel, radiance · Italy', peel_lighten: 'Depigmentation & brightening · Italy',
+    peel_biot2: 'All-season peel, lifting effect · Italy', peel_mandelico: 'Ideal cleansing for problem skin · Italy',
+    peel_nova: 'AHA, BHA, PHA peel · South Korea', peel_letpeel: 'Anti-age, deep · Italy',
+    botox_title: 'Botox & Filler', botox_desc: 'Anti-aging procedures with natural results. Consultation required. Individual pricing.',
+    botox_name: 'Botox', botox_pkg_desc: 'Facial muscle relaxation, wrinkle reduction. Effect lasts 4–6 months.',
+    filler_name: 'Hyaluronic Filler', filler_pkg_desc: 'Contouring, volume addition, deep hydration. Natural results.',
+    price_consult: 'Consultation — Free',
+    botox_note: '📞 Botox and Filler pricing is individual — based on product amount and zone. Please contact us or visit a cosmetologist for a free consultation.',
+    why_eyebrow: 'Why Us', why_title: 'Trust & <em>Quality</em>',
+    why1_title: 'Specialists', why1_text: 'Certified cosmetologists with the best experience',
+    why2_title: 'Premium Products', why2_text: 'Harmony Castle, Jeuderm, Aesthetical — licensed European brands',
+    why3_title: '5000+ Clients', why3_text: 'Over five thousand happy clients — our greatest pride',
+    why4_title: 'Safety', why4_text: 'All procedures performed in a sterile, safe environment',
+    contact_eyebrow: 'Contact', contact_title: 'Get in <em>Touch</em>',
+    hours_title: 'Working Hours', contacts_title: 'Contact & Social Media',
+    label_phone: 'Phone', label_address: 'Address',
+    day_mon: 'Monday', day_tue: 'Tuesday', day_wed: 'Wednesday', day_thu: 'Thursday',
+    day_fri: 'Friday', day_sat: 'Saturday', day_sun: 'Sunday',
+    scene_title: 'World of <em style="color:var(--rose);">Beauty</em>',
+    scene_quote: 'Beauty is not in the face; beauty is a light in the heart.',
+    footer_tagline: 'Premium cosmetology clinic in Tbilisi. We care for your beauty with professionalism and love.',
+    footer_services: 'Services', footer_info: 'Information',
+    tab_bodyfx: '🔥 Body FX', tab_biorev: '💎 Biorev.', tab_mezo: '💫 Meso.', tab_hair: '🌿 Hair Th.', tab_spamassage: '💪 SPA Massage', tab_sparitual: '🧘 SPA Ritual',
+    bodyfx_desc: 'BODY FX is a revolutionary non-surgical lipolysis procedure for local tissue correction.',
+    bodyfx_abdomen: 'Abdomen', bf_1proc: '1 Procedure', bf_course: 'Course: 5 proc. + 273 GEL ea.',
+    bodyfx_sides: 'Sides', bf_course_sides: 'Course: 5 proc. + 224 GEL ea.', bodyfx_arms: 'Arms',
+    bodyfx_thighs: 'Thighs', bodyfx_glutes: 'Glutes', bodyfx_complex: 'Complex · BODY FX Max',
+    bodyfx_complex_name: 'Complex | Abdomen, Sides, Thighs, Glutes', bodyfx_complex_course: 'Complex Course: 5 proc. + 730 GEL ea.',
+    biorev_title: 'Biorevitalization Boosters · Italy', biorev_desc: 'Premium biorevitalization boosters for deep skin hydration.',
+    biorev_cat: 'Biorevital. Boosters · Italy', bior5_desc: 'Course: 3 p. — 129 + 430 GEL ea. · Ind.: Dehydrated skin',
+    innea_desc: 'Deep hydration · Hyaluronic Acid', calyra_desc: 'Compl. Bio. · Elasticity and tone',
+    biorev_note: '✨ Discount applies when paying for the full course.',
+    mezo_title: 'Mesotherapy', mezo_desc: 'Periorbital zone | Eyes — Bioreparation. South Korea.',
+    mezo_cat1: 'Periorbital · South Korea', mezo_pdrn: 'Anti-puffiness, anti-wrinkle',
+    mezo_amber: 'Brightening and tone', mezo_neoslim: 'Modeling effect',
+    mezo_cat2: 'Meso Bioreparation', mezo_jeu: 'Course: 5 p. — 120 + 240 GEL ea. · Ind.: Pigmentation, scars',
+    mezo_amberp: 'Course: 5 p. — 100 + 280 GEL ea. · Ind.: Rosacea, dullness',
+    mezo_neoslimb: 'Course: 5 p. — 100 + 280 GEL ea. · Ind.: Double chin, neck',
+    mezo_lighten: 'Ind.: Pigmentation, scars, dull skin', mezo_reju: 'Course: 5 p. — 130 + 440 GEL ea.',
+    mezo_vital: 'Course: 3 p. — 900 + 300 GEL ea.',
+    hair_title: 'Hair Therapy & PRF', hair_desc: 'Prof. hair boosters and PRF plasma therapy.',
+    hair_scalp: 'Scalp Therapy', hair_aescalp: 'Course: 6 p. — 800 + 133 GEL ea.',
+    hair_prf: 'Course: 6 p. — 1680 + 280 GEL ea.', prf_face: 'PRF BOOST — Face',
+    prf_periorbital: 'Periorbital (Eyes), 1 syringe', prf_note: '🌿 Ind.: Hair loss, thinning, aging skin.',
+    spamsg_title: 'SPA Massage', spamsg_desc: 'Premium SPA massage selection.',
+    spamsg_classic: 'Classic Massage', spamsg_back: 'Back Massage', spamsg_back_desc: 'Classic back massage',
+    spamsg_feet: 'Foot Massage', spamsg_feet_desc: 'Relaxing foot massage',
+    spamsg_body: 'Body Massage', spamsg_body_desc: 'Classic full body massage',
+    spamsg_bodyface: 'Body & Face Massage', spamsg_bodyface_desc: 'Full body + Lymphatic drainage face massage',
+    spamsg_special: 'Special Massage', spamsg_anticell: 'Anti-cellulite Massage',
+    spamsg_face: 'Face Massage', spamsg_face_desc: 'Lymphatic drainage face massage',
+    spamsg_relax_desc: 'Relaxation massage with oils and aromatherapy',
+    spamsg_lympho: 'Lymphatic Drainage Therapy', spamsg_lympho_desc: 'Activates metabolism, reduces swelling/volume',
+    spamsg_guasha_desc: 'Skin tone improvement, lymphatic drainage',
+    spamsg_sport: 'Sports Massage', spamsg_sport_desc: 'To relieve muscle tension',
+    spamsg_stone_desc: 'Hot basalt stone massage',
+    spamsg_lomilomi_desc: 'Unique Hawaiian massage — deep relaxation',
+    spar_title: 'SPA Rituals', spar_desc: 'Comprehensive full-body SPA programs.',
+    spar_silhouette: 'Silhouette formation · Skin elasticity · Cellulite control',
+    spar_detox: 'Cleansing · Detox · Turgor improvement',
+    spar_antiage: 'Skin nutrition and rejuvenation program',
+    spar_sh_tag: 'Ritual for harmonization, relaxation and balance',
+    spar_af_tag: 'Post-flight and Jetlag recovery program',
+    spar_iv_tag: 'Ritual of youth, inspiration and sensitivity',
+  },
+  ru: {
+    nav_services: 'Услуги', nav_prices: 'Цены', nav_about: 'О нас',
+    nav_contact: 'Контакт', nav_location: 'Локация', nav_call: '📞 Позвонить',
+    hero_badge: 'Премиум косметологическая клиника · Тбилиси',
+    hero_subtitle: '5,000+ довольных клиентов · Тбилиси',
+    hero_btn_prices: 'Посмотреть цены →',
+    stat_clients: '+ довольных клиентов', stat_days: 'Дней работы',
+    stat_hours: 'Рабочих часов', stat_services: 'Премиум услуг',
+    services_eyebrow: 'Наши услуги', services_title: 'Премиум <em>косметология</em>',
+    svc1_name: 'Эстет. косметология',
+    svc1_desc: 'HydraFacial Syndeo — запатентованная американская неинвазивная процедура для глубокого очищения, увлажнения и сияния кожи.',
+    svc1_tag: 'HydraFacial',
+    svc2_name: 'Аппарат. косметология',
+    svc2_desc: 'Morpheus 8 и Lumecca IPL — инновационные, нехирургические процедуры. RF-лифтинг, фотоомоложение и лечение пигментации.',
+    svc2_tag: 'Morpheus 8 · IPL',
+    svc3_name: 'Ботокс и Филлер',
+    svc3_desc: 'Ботокс — расслабление мышц, разглаживание морщин. Филлер — коррекция контура гиалуроновой кислотой с естественным результатом.',
+    svc3_tag: 'Антивозрастное',
+    svc4_name: 'СПА для лица',
+    svc4_desc: 'СПА-программы для лица от Harmony Castle и Jeuderm. Очищение, детокс, лифтинг и глубокое увлажнение.',
+    svc4_tag: 'Spa Program',
+    svc5_name: 'Пилинги',
+    svc5_desc: 'Профессиональные химические пилинги — TMC 3, Oenanthe, Lighten, Mandelico 50% и др. Итальянские и корейские бренды.',
+    svc5_tag: 'Химический пилинг',
+    svc6_name: 'Консультация',
+    svc6_desc: 'Индивидуальный анализ кожи и составление персональной программы лечения нашими профессиональными косметологами.',
+    svc6_tag: 'Консультация',
+    prices_eyebrow: 'Цены на услуги', prices_title: 'Наши <em>цены</em>',
+    tab_hydra: '💧 HydraFacial', tab_morpheus: '⚡ Morpheus 8', tab_lumecca: '💡 Lumecca IPL',
+    tab_spa: '🧖 СПА программы', tab_peeling: '✨ Пилинги', tab_botox: '💉 Ботокс и Филлер',
+    tab_spa_short: 'СПА для лица', tab_peeling_short: 'Пилинги',
+    hydra_desc: 'Запатентованная американская неинвазивная аппаратная процедура для глубокого очищения кожи, увлажнения и сияния.',
+    hydra_cat1: 'Основная процедура', hydra_main_desc: 'Запатентованная американская неинвазивная премиум процедура',
+    hydra_cat2: 'HydraFacial + Бустеры', hydra_cat3: 'Сывороточные бустеры (дополнение)',
+    hydra_jlo: 'Эффект Photoshop', hydra_babor: 'Глубокое увлажнение',
+    hydra_vitac: 'Осветление и сияние кожи', hydra_glysal: 'Противовоспалительное действие и пилинг',
+    hydra_eye: 'Антивозрастной эффект и лимфодренаж', hydra_lip: 'Глубокое увлажнение и эксфолиация',
+    morpheus_desc: 'Инновационная нехирургическая процедура с фракционным микроиглингом и RF-лифтингом.',
+    morpheus_face: 'Лицо', morpheus_body: 'Тело', morpheus_package: 'Комплексный пакет',
+    m_full: 'Всё лицо + шея + декольте', m_upper: 'Верхняя треть', m_mid: 'Средняя треть',
+    m_lower: 'Нижняя треть', m_all3: 'Нижняя + средняя + верхняя треть', m_decolte: 'Декольте',
+    m_wrist: 'Запястье', m_arms: 'Руки', m_abdomen: 'Живот',
+    m_abdomen_sides: 'Живот + бока', m_knees: 'Колени', m_hips: 'Внутренняя и внешняя сторона бёдер',
+    package_label: 'ЛУЧШЕЕ ПРЕДЛОЖЕНИЕ', m_pkg_name: 'Morpheus 8 — Полный пакет омоложения',
+    m_pkg_incl: 'Лицо: всё лицо + шея + декольте',
+    lumecca_desc: 'Инновационная IPL импульсная световая технология для фотоомоложения, лечения пигментации и сосудистых патологий. США · Израиль.',
+    lumecca_photo: 'Фотоомоложение лица', lumecca_vascular: 'Лечение сосудистых патологий',
+    lumecca_body: 'Тело (пигменты)', l_full: 'Всё лицо + шея + декольте',
+    l_face: 'Лицо', l_neck: 'Шея', l_decolte: 'Декольте',
+    l_pigment_treat: 'Лечение пигментации', l_wrists: 'Запястья', l_arms: 'Руки',
+    spa_title: 'СПА-программы для лица', spa_desc: 'Премиум СПА-программы от Harmony Castle (Италия) и Jeuderm (Южная Корея).',
+    spa_deluxe: 'Пошаговое обновление кожи, BIOR 5 PEELING, сияние и лифтинг эффект',
+    spa_lighten: 'Очищение и депигментационная программа для тусклой кожи',
+    spa_glow: 'Эксфолиация, увлажнение, детоксикация · MICROTOUCH',
+    spa_reform: 'Глубокое восстановление и омоложение кожи · MICROTOUCH',
+    spa_oxygen: 'Обогащённое кислородом глубокое увлажнение',
+    duration_90: '1 час 30 минут',
+    peeling_title: 'Пилинги', peeling_desc: 'Хим. пилинги · HARMONY CASTLE, AESTHETICAL (Итал.), JEUDERM (Ю. Корея)',
+    peel_tmc3: 'Биолюминантный пилинг для всех сезонов, эффект Photoshop · Италия',
+    peel_oenanthe: 'Обогащённый пилинг для всех сезонов, сияние · Италия',
+    peel_lighten: 'Депигментация и осветление · Италия', peel_biot2: 'Пилинг всех сезонов, лифтинг · Италия',
+    peel_mandelico: 'Очищение для проблемной кожи · Италия',
+    peel_nova: 'AHA, BHA, PHA пилинг · Южная Корея', peel_letpeel: 'Антивозрастной, глубокий · Италия',
+    botox_title: 'Ботокс и Филлер', botox_desc: 'Антивозрастные процедуры с естественным результатом. Консультация обязательна. Цена индивидуальная.',
+    botox_name: 'Ботокс', botox_pkg_desc: 'Расслабление мышц лица, разглаживание морщин. Эффект 4–6 месяцев.',
+    filler_name: 'Гиалуроновый филлер', filler_pkg_desc: 'Коррекция контура, добавление объёма, глубокое увлажнение. Естественный результат.',
+    price_consult: 'Консультация — бесплатно',
+    botox_note: '📞 Стоимость ботокса и филлера индивидуальна — зависит от количества препарата и зоны. Свяжитесь с нами или посетите косметолога для бесплатной консультации.',
+    why_eyebrow: 'Почему мы', why_title: 'Доверие & <em>качество</em>',
+    why1_title: 'Специалисты', why1_text: 'Сертифицированные косметологи с лучшим опытом',
+    why2_title: 'Премиум препараты', why2_text: 'Harmony Castle, Jeuderm, Aesthetical — лицензированные европейские бренды',
+    why3_title: '5000+ клиентов', why3_text: 'Более пяти тысяч счастливых клиентов — наша главная гордость',
+    why4_title: 'Безопасность', why4_text: 'Все процедуры проводятся в стерильной, безопасной среде',
+    contact_eyebrow: 'Контакт', contact_title: 'Свяжитесь <em>с нами</em>',
+    hours_title: 'Рабочие часы', contacts_title: 'Контакт и соц. медиа',
+    label_phone: 'Телефон', label_address: 'Адрес',
+    day_mon: 'Понедельник', day_tue: 'Вторник', day_wed: 'Среда', day_thu: 'Четверг',
+    day_fri: 'Пятница', day_sat: 'Суббота', day_sun: 'Воскресенье',
+    scene_title: 'Мир <em style="color:var(--rose);">красоты</em>',
+    scene_quote: 'Красота — это не лицо, красота — это свет в сердце.',
+    footer_tagline: 'Премиум косметологическая клиника в Тбилиси. Ваша красота — наша профессия.',
+    footer_services: 'Услуги', footer_info: 'Информация',
+    tab_bodyfx: '🔥 Body FX', tab_biorev: '💎 Биорев.', tab_mezo: '💫 Мезо.', tab_hair: '🌿 Тер. волос', tab_spamassage: '💪 SPA массаж', tab_sparitual: '🧘 SPA ритуал',
+    bodyfx_desc: 'BODY FX — это революционная нехирургическая процедура липолиза для коррекции локальных зон.',
+    bodyfx_abdomen: 'Живот', bf_1proc: '1 процедура', bf_course: 'Курс: 5 пр. + 273 ლ/ед.',
+    bodyfx_sides: 'Бока', bf_course_sides: 'Курс: 5 пр. + 224 ლ/ед.', bodyfx_arms: 'Руки',
+    bodyfx_thighs: 'Бедра', bodyfx_glutes: 'Ягодицы', bodyfx_complex: 'Комплекс · BODY FX Max',
+    bodyfx_complex_name: 'Комплекс | Живот, бока, бедра, ягодицы', bodyfx_complex_course: 'Комплексный курс: 5 пр. + 730 ლ/ед.',
+    biorev_title: 'Биоревитализация Бустеры · Италия', biorev_desc: 'Премиум бустеры для глубокого увлажнения кожи.',
+    biorev_cat: 'Биоревитал. бустеры · Италия', bior5_desc: 'Курс: 3 пр. — 129 + 430 ლ/ед. · Инд.: Обезвоженная кожа',
+    innea_desc: 'Глубокое увлажнение · Гиалуроновая кислота', calyra_desc: 'Компл. био. · Эластичность и тонус',
+    biorev_note: '✨ Скидка действует при оплате полного курса.',
+    mezo_title: 'Мезотерапия', mezo_desc: 'Периорбитальная зона | Глаза — Биорепарация. Южная Корея.',
+    mezo_cat1: 'Периорбитал. · Южная Корея', mezo_pdrn: 'Против отеков и морщин',
+    mezo_amber: 'Сияние и тонус', mezo_neoslim: 'Моделирующий эффект',
+    mezo_cat2: 'Мезо Биорепарация', mezo_jeu: 'Курс: 5 пр. — 120 + 240 ლ/ед. · Инд.: Пигментация, шрамы',
+    mezo_amberp: 'Курс: 5 пр. — 100 + 280 ლ/ед. · Инд.: Розацеа, тусклость',
+    mezo_neoslimb: 'Курс: 5 пр. — 100 + 280 ლ/ед. · Инд.: Второй подбородок, шея',
+    mezo_lighten: 'Инд.: Пигментация, шрамы, тусклая кожа', mezo_reju: 'Курс: 5 пр. — 130 + 440 ლ/ед.',
+    mezo_vital: 'Курс: 3 пр. — 900 + 300 ლ/ед.',
+    hair_title: 'Терапия волос & PRF', hair_desc: 'Проф. бустеры для волос и PRF плазмотерапия.',
+    hair_scalp: 'Терапия кожи головы', hair_aescalp: 'Курс: 6 пр. — 800 + 133 ლ/ед.',
+    hair_prf: 'Курс: 6 пр. — 1680 + 280 ლ/ед.', prf_face: 'PRF BOOST — Лицо',
+    prf_periorbital: 'Периорбитал. (глаза), 1 шприц', prf_note: '🌿 Инд.: Выпадение волос, старение кожи.',
+    spamsg_title: 'SPA массаж', spamsg_desc: 'Премиум выбор SPA массажей.',
+    spamsg_classic: 'Классический массаж', spamsg_back: 'Массаж спины', spamsg_back_desc: 'Классический массаж спины',
+    spamsg_feet: 'Массаж ног', spamsg_feet_desc: 'Расслабляющий массаж ног',
+    spamsg_body: 'Массаж тела', spamsg_body_desc: 'Классический массаж всего тела',
+    spamsg_bodyface: 'Массаж тела и лица', spamsg_bodyface_desc: 'Массаж тела + Лимфодренажный массаж лица',
+    spamsg_special: 'Специальный массаж', spamsg_anticell: 'Антицеллюлитный массаж',
+    spamsg_face: 'Массаж лица', spamsg_face_desc: 'Лимфодренажный массаж лица',
+    spamsg_relax_desc: 'Расслабляющий массаж с маслами и ароматерапией',
+    spamsg_lympho: 'Лимфодренажная терапия', spamsg_lympho_desc: 'Активирует метаболизм, уменьшает отечность/объем',
+    spamsg_guasha_desc: 'Улучшение тонуса кожи, лимфодренаж',
+    spamsg_sport: 'Спортивный массаж', spamsg_sport_desc: 'Для снятия мышечного напряжения',
+    spamsg_stone_desc: 'Массаж горячими базальтовыми камнями',
+    spamsg_lomilomi_desc: 'Уникальный гавайский массаж — глубокое расслабление',
+    spar_title: 'SPA ритуалы', spar_desc: 'Комплексные SPA программы для всего тела.',
+    spar_silhouette: 'Формирование силуэта · Эластичность · Контроль целлюлита',
+    spar_detox: 'Очищение · Детокс · Улучшение тургора',
+    spar_antiage: 'Программа питания и омоложения кожи',
+    spar_sh_tag: 'Ритуал гармонизации, расслабления и баланса',
+    spar_af_tag: 'Программа восстановления после перелета и Jetlag',
+    spar_iv_tag: 'Ритуал молодости, вдохновения и чувствительности',
+  },
+};
+
+let currentLang = localStorage.getItem('apc_lang') || 'ge';
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('apc_lang', lang);
+  // Update buttons
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + lang).classList.add('active');
+  // Update all i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (T[lang][key] !== undefined) el.innerHTML = T[lang][key];
+  });
+  // Update html lang
+  document.documentElement.lang = lang === 'ge' ? 'ka' : lang;
+}
+
+// Init language on load
+setLang(currentLang);
+
+/* ══ TAB SYSTEM ══ */
+function showTab(id) {
+  document.querySelectorAll('.price-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.price-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  // Find the clicked tab by matching onclick
+  document.querySelectorAll('.price-tab').forEach(t => {
+    if (t.getAttribute('onclick') && t.getAttribute('onclick').includes("'" + id + "'"))
+      t.classList.add('active');
+  });
+  // Scroll tabs into view
+  const activeTab = document.querySelector('.price-tab.active');
+  if (activeTab) activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+}
+
+/* ══ NAVBAR SCROLL ══ */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+
+/* ══ FLOATING PETALS ══ */
+function createPetals() {
+  const colors = ['#f2a7b8','#fde8ef','#e07a96','#f0dcb8','#ffd6e4'];
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('div');
+    p.classList.add('petal');
+    const size = Math.random() * 14 + 7;
+    p.style.cssText = `width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};left:${Math.random()*100}%;animation-duration:${Math.random()*10+8}s;animation-delay:${Math.random()*12}s;`;
+    document.getElementById('hero').appendChild(p);
+  }
+}
+createPetals();
+
+/* ══ PARTICLES ══ */
+(function() {
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  function Particle() {
+    this.x = Math.random()*W; this.y = Math.random()*H;
+    this.r = Math.random()*2.5+1;
+    this.vx = (Math.random()-0.5)*0.35; this.vy = (Math.random()-0.5)*0.35;
+    this.alpha = Math.random()*0.35+0.08;
+    this.color = ['#f2a7b8','#c9a96e','#fde8ef'][Math.floor(Math.random()*3)];
+  }
+  Particle.prototype.update = function() {
+    this.x += this.vx; this.y += this.vy;
+    if (this.x < 0) this.x = W; if (this.x > W) this.x = 0;
+    if (this.y < 0) this.y = H; if (this.y > H) this.y = 0;
+  };
+  for (let i = 0; i < 70; i++) particles.push(new Particle());
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p => { p.update(); ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle=p.color; ctx.globalAlpha=p.alpha; ctx.fill(); });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ══ SCROLL ANIMATIONS ══ */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const d = e.target.dataset.delay || 0;
+      setTimeout(() => e.target.classList.add('visible'), parseInt(d));
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.service-card, .why-card').forEach(el => revealObs.observe(el));
+
+const blockObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); blockObs.unobserve(e.target); } });
+}, { threshold: 0.18 });
+document.querySelectorAll('.contact-block').forEach(el => blockObs.observe(el));
+
+/* ══ COUNT-UP ══ */
+function animateCount(el, target) {
+  let c = 0; const step = Math.ceil(target/60);
+  const t = setInterval(() => { c = Math.min(c+step, target); el.textContent = c.toLocaleString()+'+'; if (c >= target) clearInterval(t); }, 22);
+}
+const sObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { const el = e.target.querySelector('[data-target]'); if (el) animateCount(el, parseInt(el.dataset.target)); sObs.unobserve(e.target); } });
+}, { threshold: 0.5 });
+document.querySelectorAll('#stats').forEach(el => sObs.observe(el));
+
+/* ══ THREE.JS 3D ══ */
+(function() {
+  const canvas = document.getElementById('three-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(canvas.parentElement.offsetWidth, 480);
+  renderer.setClearColor(0,0);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, canvas.parentElement.offsetWidth/480, 0.1, 100);
+  camera.position.set(0,0,5);
+  scene.add(new THREE.AmbientLight(0xfff8f5, 0.6));
+  const pL = new THREE.PointLight(0xe07a96, 3, 20); pL.position.set(3,3,3); scene.add(pL);
+  const gL = new THREE.PointLight(0xc9a96e, 2, 20); gL.position.set(-3,-2,2); scene.add(gL);
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(1.2,64,64), new THREE.MeshStandardMaterial({color:0xfde8ef,roughness:0.1,metalness:0.3,emissive:0xf2a7b8,emissiveIntensity:0.2}));
+  scene.add(sphere);
+  const torus = new THREE.Mesh(new THREE.TorusGeometry(2,0.06,16,120), new THREE.MeshStandardMaterial({color:0xc9a96e,metalness:0.8,roughness:0.2}));
+  torus.rotation.x = Math.PI/3; scene.add(torus);
+  const torus2 = new THREE.Mesh(new THREE.TorusGeometry(2.5,0.04,16,120), new THREE.MeshStandardMaterial({color:0xe07a96,metalness:0.7,roughness:0.3}));
+  torus2.rotation.x = Math.PI/5; torus2.rotation.y = Math.PI/4; scene.add(torus2);
+  const pGeo = new THREE.BufferGeometry();
+  const pos = new Float32Array(200*3);
+  for (let i=0;i<200;i++) { const th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1),r=3+Math.random()*1.5; pos[i*3]=r*Math.sin(ph)*Math.cos(th); pos[i*3+1]=r*Math.sin(ph)*Math.sin(th); pos[i*3+2]=r*Math.cos(ph); }
+  pGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({color:0xf2a7b8,size:0.06,transparent:true,opacity:0.8}));
+  scene.add(pts);
+  const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(1.6,1), new THREE.MeshBasicMaterial({color:0xe07a96,wireframe:true,transparent:true,opacity:0.12}));
+  scene.add(ico);
+  let mx=0,my=0;
+  document.addEventListener('mousemove', e => { mx=(e.clientX/window.innerWidth-0.5)*2; my=(e.clientY/window.innerHeight-0.5)*2; });
+  window.addEventListener('resize', () => { const w=canvas.parentElement.offsetWidth; renderer.setSize(w,480); camera.aspect=w/480; camera.updateProjectionMatrix(); });
+  function animate() {
+    requestAnimationFrame(animate);
+    const t = Date.now()*0.001;
+    sphere.rotation.y=t*0.3; sphere.rotation.x=t*0.15;
+    torus.rotation.z=t*0.25; torus2.rotation.z=-t*0.18;
+    ico.rotation.y=t*0.2; ico.rotation.x=t*0.1; pts.rotation.y=t*0.05;
+    camera.position.x+=(mx*1.5-camera.position.x)*0.04;
+    camera.position.y+=(-my*1.0-camera.position.y)*0.04;
+    camera.lookAt(scene.position);
+    pL.intensity=3+Math.sin(t*2)*1.2;
+    renderer.render(scene,camera);
+  }
+  animate();
+})();
+</script>
+</body>
+</html>
